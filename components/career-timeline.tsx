@@ -80,13 +80,13 @@ export function CareerTimeline({
         <h3 className="text-card text-ink">{title}</h3>
         <div
           aria-hidden="true"
-          className="tone-block bg-ink p-6 text-surface md:p-8"
+          className="tone-block p-6 text-ink md:p-8"
         >
-          <p className="text-body text-surface/70 tabular-nums">{step.date}</p>
+          <p className="text-body text-ink/70 tabular-nums">{step.date}</p>
           <p className="text-card">{step.title}</p>
 
           <div className="relative mx-2 mt-8 h-14">
-            <div className="absolute inset-x-0 top-1.5 h-1 rounded-full bg-surface/15" />
+            <div className="absolute inset-x-0 top-1.5 h-1 rounded-full bg-ink/15" />
             <div
               className="absolute top-1.5 left-0 h-1 rounded-full bg-accent-lime transition-[width] duration-700 ease-soft motion-reduce:transition-none"
               style={{ width: `${at(step.date)}%` }}
@@ -96,8 +96,8 @@ export function CareerTimeline({
                 className={cx(
                   "absolute top-2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full transition-[background-color,scale] duration-300 ease-soft motion-reduce:transition-none",
                   index === active && "scale-150 bg-accent-lime",
-                  index < active && "bg-surface",
-                  index > active && "bg-surface/30",
+                  index < active && "bg-ink",
+                  index > active && "bg-ink/30",
                 )}
                 key={item.id}
                 style={{ left: `${at(item.date)}%` }}
@@ -105,7 +105,7 @@ export function CareerTimeline({
             ))}
             {years.map((year) => (
               <span
-                className="absolute top-7 -translate-x-1/2 text-tag whitespace-nowrap text-surface/50 tabular-nums"
+                className="absolute top-7 -translate-x-1/2 text-tag whitespace-nowrap text-ink/50 tabular-nums"
                 key={year}
                 style={{ left: `${at(`${year}.01`)}%` }}
               >
@@ -120,8 +120,8 @@ export function CareerTimeline({
                 className={cx(
                   "rounded-full px-3 py-1 text-tag transition-colors duration-300 ease-soft motion-reduce:transition-none",
                   step.stack.includes(key)
-                    ? `${fill} text-ink`
-                    : "bg-surface/10 text-surface/40",
+                    ? `${fill} text-void`
+                    : "bg-ink/10 text-ink/40",
                 )}
                 key={key}
               >

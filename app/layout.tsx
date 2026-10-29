@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Gnb } from "@/components/gnb";
+import { Starfield } from "@/components/starfield";
 import { site } from "@/lib/content";
 import "./globals.css";
 
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#f4f8f2",
+  colorScheme: "dark",
+  themeColor: "#04050b",
   viewportFit: "cover",
 };
 
@@ -58,6 +58,7 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body>
+        <Starfield />
         <a
           className="card fixed top-3 left-3 z-1000 -translate-y-[160%] px-4 py-2.5 text-body text-ink focus:translate-y-0 print:hidden"
           href="#main-content"
@@ -65,7 +66,6 @@ export default function RootLayout({
           {site.skipToContent}
         </a>
         {children}
-        <Gnb />
       </body>
     </html>
   );
