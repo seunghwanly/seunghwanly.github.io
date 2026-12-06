@@ -1,6 +1,0 @@
-:HL["/_next/static/chunks/1sveefwqgv8-z.css","style"]
-:HL["https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap","style"]
-:HL["/illustrations/layers.svg","image"]
-:HL["/illustrations/smartphone.svg","image"]
-:HL["/illustrations/terminal.svg","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"725Lx5sbwgj155ZzzIOfH"}
