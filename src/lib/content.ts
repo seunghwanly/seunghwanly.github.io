@@ -70,7 +70,8 @@ export const identity: IdentityCopy = {
 
 /* ================================================================== *
  * 2. 경력 및 활동
- * 출처: 지식그래프/회사/*.md, 경험/*.md
+ * 출처: 이승환(Seunghwan Lee).md 경력·대외활동, 숫자는 지식그래프/흐름/결과 노트로 대조
+ * (진술 등급인 인앱결제 매출 14%, 등급 없는 누적 이용자 237만은 쓰지 않음)
  * ================================================================== */
 
 export const career: CareerCopy = {
@@ -81,23 +82,31 @@ export const career: CareerCopy = {
     {
       period: "2023.06 – 현재",
       org: "ppbstudios",
-      role: "플랫폼팀 · 프론트엔드",
+      role: "플랫폼팀(커머셜) · 프론트엔드",
+      brief: "프론트엔드 파트의 기술 의사결정, AI 개발 환경, 장애 대응을 맡고 있어요.",
       summary:
-        "콘택트렌즈 브랜드 4개(윙크·하파크리스틴·츄렌즈·젬아워)와 제휴 안경원을 잇는 O2O 커머스예요. 프론트엔드 의사결정과 개발, 팀의 AI 개발 환경 구축을 맡고 있어요.",
+        "콘택트렌즈 브랜드 4개(윙크·하파크리스틴·츄렌즈·젬아워)와 제휴 안경원 804곳을 잇는 O2O 커머스예요. 윙크 앱 로그인 MAU는 8.5만(2026.09), 앱 예약은 월 2~3만 건이에요. 프론트엔드 파트의 기술 의사결정, AI 개발 환경, 장애 대응을 맡고 있어요.",
       highlights: [
-        "흩어진 웹 스택을 서버 리소스 단위 모노레포 하나로 통합",
-        "4개 브랜드의 예약상세 화면을 웹앱 하나로 합쳐 앱에는 WebView로 연결",
-        "웹 운영 배포 최근 90일 성공 163회 (2026.10 기준)",
+        "웹 모노레포를 처음 설계하고, 수정된 패키지와 연관된 웹앱만 CI로 검사 (웹앱 4개가 feature 26개 공유)",
+        "디렉터리별 AGENTS.md 설계와 CI 기반 코드 컨벤션 표준화 (AI 공동 작성 커밋 83%, revert 약 1%)",
+        "WDS 공통 패키지화와 4개 웹앱의 디자인 시스템 통합",
+        "브랜드마다 다른 예약 상태 로직을 서버 기준으로 표준화하고 예약상세 구현 통합 (5곳 → 1개)",
+        "태그 기반 선택적 배포와 이전 버전 롤백 체계 구축 (2026.06~09 운영 배포 173회)",
+        "Datadog 에러 주간 수집과 AI 에이전트 기반 수정 PR 자동화 (운영 반영 23건)",
+        "Perfetto로 Android 웹뷰 렌더링 병목을 분석하고 GNB 애니메이션·아이콘 렌더링 최적화 (S24+ GNB 접기 16ms 초과 프레임 32.9% → 1.0%)",
       ],
     },
     {
       period: "2022.02 – 2023.06",
       org: "Databank",
       role: "모바일 엔지니어 → 모바일 파트 리드",
-      summary: "TOEFL 학습 서비스 TestGlider의 iOS·Android 앱을 개발하고 운영했어요.",
+      brief: "AI 토플 채점 서비스 TestGlider의 첫 모바일 앱을 개발하고 출시했어요.",
+      summary:
+        "AI 토플 채점 서비스 TestGlider의 첫 모바일 앱을 개발하고 출시했어요. 플랫폼개발팀에서 2022.08부터 모바일 파트 리드를 맡았어요.",
       highlights: [
-        "웹으로만 있던 서비스를 Speaking·Listening 범위로 좁혀 2022.08 앱 출시",
-        "2022.08부터 모바일 파트 리드",
+        "웹 서비스를 분석해 TOEFL Speaking·Listening 모바일 앱 개발과 출시 (2022.08 첫 출시)",
+        "in_app_purchase fork와 신규 Billing API 대응으로 인앱결제 정상화",
+        "Speaking 음원 FLAC 압축·44.1kHz 표준화로 웹·앱 AI 평가 일관성 확보 (음원 용량 3.4MB → 340KB)",
       ],
     },
   ],
@@ -107,6 +116,7 @@ export const career: CareerCopy = {
       period: "2026.07",
       title: "Datadog Flutter SDK 기여",
       summary: "앱 RUM에서 URL query가 보이지 않던 문제를 앱마다 우회하지 않고 dd-sdk-flutter에 query 파싱을 기여해 풀었어요.",
+      href: "https://github.com/DataDog/dd-sdk-flutter/pull/1069",
     },
     {
       period: "2025.06 – 현재",
@@ -118,8 +128,17 @@ export const career: CareerCopy = {
       period: "2022.10 – 2022.12",
       title: "Dart·Flutter 강의",
       summary: "Goorm에서 2개 과정을 만들고, Comento에서 5주 실무 강의를 했어요.",
+      links: {
+        source: "Goorm",
+        items: [
+          { label: "Dart", href: "https://edu.goorm.io/lecture/44107/%EC%A7%A7%EA%B3%A0-%EA%B5%B5%EA%B2%8C-dart-%EB%81%9D%EB%82%B4%EA%B8%B0" },
+          { label: "Flutter", href: "https://edu.goorm.io/lecture/44114/%EB%88%84%EA%B5%AC%EB%82%98-%EC%89%BD%EA%B2%8C-flutter%EB%A1%9C-e-%EC%BB%A4%EB%A8%B8%EC%8A%A4-%EC%95%B1-%EB%A7%8C%EB%93%A4%EA%B8%B0" },
+        ],
+      },
     },
   ],
+  openLabel: "자세히 보기",
+  closeLabel: "닫기",
 };
 
 /* ================================================================== *

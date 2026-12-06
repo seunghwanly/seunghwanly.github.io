@@ -91,15 +91,24 @@ button.og-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 
 .og-lg-body::after { content: ""; position: absolute; inset: 0; background: var(--lg-veil); }
 .og-lg { --lg-wash: rgba(255,255,255,.3); --lg-veil: rgba(255,255,255,.65); }
 [data-theme="dark"] .og-lg { --lg-wash: rgba(10,14,30,.6); --lg-veil: rgba(8,10,22,.6); }
-.og-lg-rim-soft { stroke: #ffffff; opacity: .75; }
-.og-lg-rim-core { stroke: #ffffff; opacity: .9; }
-.og-lg-fringe-blue { stroke: var(--glow-1); opacity: .95; }
-.og-lg-fringe-pink { stroke: var(--glow-3); opacity: .95; }
-[data-theme="dark"] .og-lg-rim-soft { opacity: .22; } [data-theme="dark"] .og-lg-rim-core { opacity: .45; }
-.og-lg-stop-blue { stop-color: var(--glow-1); } .og-lg-stop-pink { stop-color: var(--glow-3); }
-.og-lg-edge { opacity: 1; }
-.og-lg-spec { fill: #ffffff; }
-[data-theme="dark"] .og-lg-spec { opacity: .55; }
+/* Thick glass (layers drawn by liquid-glass.ts glassLayers) */
+.og-lg-rim-wash { fill: rgba(255,255,255,.3); }
+.og-lg-rim-hue { opacity: .6; }
+.og-lg-rim-light { opacity: .7; }
+.og-lg-mid { fill: var(--glow-3); opacity: .35; }
+.og-lg-lip { opacity: 1; }
+.og-lg-inner { fill: #fff; opacity: .85; }
+.og-lg-spill { fill: #fff; opacity: .35; }
+.og-lg-face-sheen { opacity: 1; }
+.og-lg-edge-out { opacity: .55; }
+[data-theme="dark"] .og-lg-rim-wash { fill: rgba(255,255,255,.06); }
+[data-theme="dark"] .og-lg-rim-hue { opacity: .5; }
+[data-theme="dark"] .og-lg-rim-light { opacity: .35; }
+[data-theme="dark"] .og-lg-mid { fill: #000; opacity: .35; }
+[data-theme="dark"] .og-lg-lip { opacity: .6; }
+[data-theme="dark"] .og-lg-inner { opacity: .3; }
+[data-theme="dark"] .og-lg-spill { opacity: .08; }
+[data-theme="dark"] .og-lg-face-sheen { opacity: .2; }
 .og-lg-fluid { display: block; }
 .og-lg-flow { position: relative; z-index: 1; }
 .og-lg-flow > .og-lg-title + .og-lg-desc { margin-top: var(--space-2); }

@@ -1,11 +1,11 @@
 /**
- * Publishes the static export in ./out to the gh-pages branch.
+ * Publishes the static build in ./dist to the gh-pages branch.
  *
  * Uses a temporary git worktree and clears the branch before copying, so
  * routes that no longer exist (a deleted page, a renamed path) disappear from
  * the live site instead of lingering as stale URLs.
  *
- * Run `npm run build:pages` first, then `npm run deploy`.
+ * Run `npm run build` first, then `npm run deploy`.
  * Pass --dry-run to see what would be published without pushing.
  */
 import { execFileSync } from "node:child_process";
@@ -15,7 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
-const exportDir = path.join(projectRoot, "out");
+const exportDir = path.join(projectRoot, "dist");
 const BRANCH = "gh-pages";
 const dryRun = process.argv.includes("--dry-run");
 
@@ -28,11 +28,11 @@ function git(args, options = {}) {
 }
 
 if (!existsSync(path.join(exportDir, "index.html"))) {
-  console.error("out/index.html is missing. Run `npm run build:pages` first.");
+  console.error("dist/index.html is missing. Run `npm run build` first.");
   process.exit(1);
 }
 if (!existsSync(path.join(exportDir, ".nojekyll"))) {
-  console.error("out/.nojekyll is missing — GitHub Pages would skip _next/.");
+  console.error("dist/.nojekyll is missing — GitHub Pages would run Jekyll and skip _astro/.");
   process.exit(1);
 }
 

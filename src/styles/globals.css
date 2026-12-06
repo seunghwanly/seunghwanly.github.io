@@ -137,6 +137,19 @@ body {
 @keyframes float { 0%, 100% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 -14px; rotate: 3deg; } }
 @media (prefers-reduced-motion: reduce) { .id-art img { animation: none; } }
 
+/* Glass cards float like the hero illustrations, gentler because they hold
+   text, and out of step with each other. `translate`/`rotate` compose with the
+   hover `transform` on project cards. */
+.career-grid .og-lg, .project-row .og-lg { animation: float-card 7s ease-in-out infinite; }
+.career-grid > li:nth-child(1) .og-lg, .project-row > li:nth-child(1) .og-lg { animation-delay: -1s; }
+.career-grid > li:nth-child(2) .og-lg, .project-row > li:nth-child(2) .og-lg { animation-delay: -3.4s; animation-duration: 8s; }
+.career-grid > li:nth-child(3) .og-lg, .project-row > li:nth-child(3) .og-lg { animation-delay: -5.2s; animation-duration: 7.5s; }
+.activity-stack > li:nth-child(1) .og-lg { animation-delay: -2.2s; animation-duration: 6.5s; }
+.activity-stack > li:nth-child(2) .og-lg { animation-delay: -4.6s; animation-duration: 7.2s; }
+.activity-stack > li:nth-child(3) .og-lg { animation-delay: -.4s; animation-duration: 8.2s; }
+@keyframes float-card { 0%, 100% { translate: 0 0; rotate: -.6deg; } 50% { translate: 0 -10px; rotate: .8deg; } }
+@media (prefers-reduced-motion: reduce) { .career-grid .og-lg, .project-row .og-lg { animation: none; } }
+
 .scroll-hint {
   position: absolute; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; align-items: center; gap: 6px;
   font-size: 13px; line-height: 18px; color: var(--muted); text-decoration: none;
@@ -149,28 +162,29 @@ body {
 /* ------------------------------------------------------------------ *
  * 2. Career
  * ------------------------------------------------------------------ */
-.career-grid { display: grid; gap: 24px; }
-.career-card.og-pad-s, .activities.og-pad-s { padding-top: 60px; padding-bottom: 60px; }
-@media (min-width: 960px) { .career-grid { grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: start; } }
-.career-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
-.career-list > li + li { padding-top: 20px; border-top: 1px solid var(--border); }
+.career-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 960px) { .career-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; } }
 
 .career-card .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-size: 14px; line-height: 20px; color: var(--muted); }
 .career-card .period { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
 .career-card h3 { margin: 4px 0 0; font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -.01em; color: var(--heading); }
 .career-card .role { margin: 2px 0 0; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--text); }
 .career-card .summary { margin: 6px 0 0; font-size: 15px; line-height: 24px; color: var(--muted); }
+.career-card .action { margin-top: 12px; }
+.activity-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.activity-card { display: block; }
+.activity-card .period { display: block; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.activity-card .title { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0 0; font-size: 17px; line-height: 26px; font-weight: 700; color: var(--heading); text-decoration: none; }
+.activity-card a.title:hover { color: var(--accent); }
+.activity-card p { margin: 2px 0 0; font-size: 14px; line-height: 22px; color: var(--muted); }
+.activity-card .activity-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; font-size: 14px; line-height: 22px; color: var(--muted); }
+.activity-links a { display: inline-flex; align-items: center; gap: 2px; font-weight: 700; color: var(--accent); text-decoration: none; }
+.activity-links a:hover { text-decoration: underline; }
 .dot-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; font-size: 15px; line-height: 24px; }
 .dot-list li::before { top: 9px !important; }
 .dot-list li { position: relative; padding-left: 16px; }
 .dot-list li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-.activities h3 { margin: 0 0 12px; font-size: 20px; line-height: 28px; font-weight: 800; color: var(--heading); }
-.activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.activity-list .period { display: block; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-.activity-list .title { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 17px; line-height: 26px; font-weight: 700; color: var(--heading); text-decoration: none; }
-.activity-list a.title:hover { color: var(--accent); }
-.activity-list p { margin: 2px 0 0; font-size: 15px; line-height: 24px; color: var(--muted); }
 
 /* ------------------------------------------------------------------ *
  * 3. Projects — horizontal snap row below 960, 3 columns from 960
@@ -213,7 +227,21 @@ body {
 .dw-results b { display: block; font-size: 22px; line-height: 30px; font-weight: 800; color: var(--heading); font-variant-numeric: tabular-nums; }
 .dw-results .label { display: block; font-size: 14px; line-height: 20px; color: var(--text); }
 .dw-results .basis { display: block; margin-top: 4px; font-size: 12px; line-height: 17px; color: var(--muted); }
-.dw-note { margin-top: 16px; padding: 12px 14px; border-radius: 16px; background: var(--accent-soft); color: var(--text); font-size: 15px; line-height: 24px; }
+/* `.dw-block .dw-note` outranks `.dw-block p { margin: 0 }`, which zeroed this gap. */
+.dw-block .dw-note { margin-top: 16px; } .dw-note { padding: 12px 14px; border-radius: 16px; background: var(--accent-soft); color: var(--text); font-size: 15px; line-height: 24px; }
+
+/* Drawer layouts that use the panel's full width (it is 80vw; the design
+   system caps body children at 760px, which left the right side empty). */
+.og-dw-body > .dw-layout, .og-dw-body > .dw-tiles { max-width: none; }
+.dw-layout { display: grid; gap: 24px; }
+@media (min-width: 960px) {
+  .dw-layout { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 48px; align-items: start; }
+  .dw-aside { position: sticky; top: 0; }
+}
+.dw-aside .dw-results { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.dw-lead { margin: 0 0 20px; font-size: 17px; line-height: 28px; color: var(--text); }
+.dw-tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.dw-tiles li { padding: 14px 16px; border-radius: 16px; background: var(--glass-fill-strong); box-shadow: inset 0 0 0 1px var(--border); font-size: 15px; line-height: 24px; color: var(--text); }
 
 /* ------------------------------------------------------------------ *
  * Fixed chrome: section dots (≥960) and theme toggle
@@ -221,12 +249,42 @@ body {
 .chrome { position: fixed; top: 16px; right: 16px; z-index: 50; }
 @media (min-width: 960px) { .chrome { top: 24px; right: 24px; } }
 
-.section-dots { position: fixed; right: 28px; top: 50%; translate: 0 -50%; z-index: 40; display: none; }
+/* Section dots: a solid rail with an oversized clear glass lens over the
+   current section. Where the lens hangs past the rail you see light bent
+   through its edge; the dot under it is magnified. It stretches like a drop
+   as it slides. */
+.section-dots { position: fixed; right: 28px; top: 50%; translate: 0 -50%; z-index: 40; display: none;
+  --rail-w: 28px; --lens-w: 46px; --lens-h: 50px; --rail-fill: var(--heading); --bead: rgba(255,255,255,.38); }
+[data-theme="dark"] .section-dots { --rail-fill: #2c313a; --bead: rgba(255,255,255,.3); }
 @media (min-width: 960px) { .section-dots { display: block; } }
-.section-dots ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.section-dots a { display: flex; align-items: center; justify-content: flex-end; gap: 10px; text-decoration: none; color: var(--muted); font-size: 13px; line-height: 18px; font-weight: 600; }
+.section-dots ol { position: relative; list-style: none; margin: 0; padding: 16px 0; display: grid; gap: 26px; }
+.section-dots a { position: relative; z-index: 2; display: flex; align-items: center; justify-content: flex-end; gap: 22px; padding-right: calc((var(--rail-w) - 8px) / 2); text-decoration: none; color: var(--muted); font-size: 13px; line-height: 18px; font-weight: 600; }
 .section-dots a span { opacity: 0; translate: 6px 0; transition: opacity .25s ease, translate .25s ease; }
 .section-dots a:hover span, .section-dots a:focus-visible span { opacity: 1; translate: 0 0; }
-.section-dots a::after { content: ""; width: 10px; height: 10px; border-radius: 999px; background: var(--border); box-shadow: inset 0 0 0 1px var(--stroke-control); transition: height .35s cubic-bezier(.34, 1.56, .64, 1), background .25s ease; }
 .section-dots a[aria-current="true"] { color: var(--accent); }
-.section-dots a[aria-current="true"]::after { height: 26px; background: var(--accent); box-shadow: none; }
+.section-dots a::after { content: ""; flex: none; width: 8px; height: 8px; border-radius: 999px; background: var(--bead); transition: scale .35s cubic-bezier(.34, 1.56, .64, 1), background .25s ease; }
+.section-dots a:hover::after { background: rgba(255,255,255,.7); }
+.section-dots a[aria-current="true"]::after { background: #fff; scale: 1.6; box-shadow: 0 0 6px rgba(255,255,255,.6); }
+
+.dots-rail { position: absolute; top: 0; bottom: 0; right: 0; width: var(--rail-w); border-radius: 999px; pointer-events: none;
+  background: var(--rail-fill); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px rgba(15,20,35,.22); }
+[data-theme="dark"] .dots-rail { box-shadow: inset 0 0 0 1px var(--border), inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px rgba(0,0,0,.45); }
+
+.dots-lens { position: absolute; z-index: 1; right: calc((var(--rail-w) - var(--lens-w)) / 2); top: calc(var(--lens-y, 0px) - var(--lens-h) / 2);
+  width: var(--lens-w); height: var(--lens-h); border-radius: 19px; pointer-events: none; opacity: 0;
+  background: rgba(255,255,255,.05);
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.5) brightness(1.15); backdrop-filter: blur(1.5px) saturate(1.5) brightness(1.15);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7), inset 0 0 8px 1px rgba(255,255,255,.55), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -2px 3px rgba(0,0,0,.18), 0 8px 18px rgba(10,15,30,.28), 0 0 0 .5px rgba(10,15,30,.2); }
+/* Light bent through the lens edge where it hangs past the rail */
+.dots-lens::before { content: ""; position: absolute; inset: 3px; border-radius: 16px;
+  background: linear-gradient(90deg, var(--glow-1), color-mix(in srgb, var(--glow-1) 40%, transparent) 14%, transparent 22% 78%, color-mix(in srgb, var(--glow-1) 40%, transparent) 86%, var(--glow-1));
+  -webkit-mask: linear-gradient(180deg, transparent 6%, #000 30% 70%, transparent 94%); mask: linear-gradient(180deg, transparent 6%, #000 30% 70%, transparent 94%); opacity: .9; }
+/* Specular glints on the top and bottom rims */
+.dots-lens::after { content: ""; position: absolute; inset: 2px 9px; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,0) 18%, rgba(255,255,255,0) 84%, rgba(255,255,255,.6)); }
+[data-theme="dark"] .dots-lens { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5), inset 0 0 8px 1px rgba(255,255,255,.28), inset 0 1.5px 0 rgba(255,255,255,.8), inset 0 -2px 3px rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.5); }
+[data-theme="dark"] .dots-lens::before { opacity: .75; }
+.dots-lens.is-ready { opacity: 1; transition: top .55s cubic-bezier(.34, 1.4, .64, 1), opacity .2s ease; }
+.dots-lens.is-moving { animation: lens-stretch .55s cubic-bezier(.3, .7, .4, 1); }
+@keyframes lens-stretch { 0% { scale: 1 1; } 35% { scale: .86 1.35; } 70% { scale: 1.06 .94; } 100% { scale: 1 1; } }
+@media (prefers-reduced-motion: reduce) { .dots-lens.is-ready { transition: opacity .2s ease; } .dots-lens.is-moving { animation: none; } }

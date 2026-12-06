@@ -1,0 +1,90 @@
+---
+/**
+ * Orbit Glass `Drawer`: a `GlassSheet` panel on the right. It appears and
+ * disappears at once, with no animation. Rendered hidden; any element with
+ * `data-drawer-open="<id>"` opens it.
+ * Modal dialog: focus moves in and stays inside, Esc / scrim / close button
+ * close it, page scroll is locked, focus returns to the opener on close.
+ */
+import Button from "./Button.astro";
+import GlassSheet from "./GlassSheet.astro";
+
+interface Props {
+  id: string;
+  closeLabel: string;
+}
+
+const { id, closeLabel } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<div class="og-dw" hidden id={id}>
+  <div aria-hidden="true" class="og-dw-scrim" data-drawer-close></div>
+  <div aria-labelledby={titleId} aria-modal="true" class="og-dw-panel" role="dialog" tabindex="-1">
+    <GlassSheet class="og-dw-sheet">
+      <div class="og-dw-head">
+        {Astro.slots.has("eyebrow") ? <p class="og-dw-eyebrow"><slot name="eyebrow" /></p> : <span />}
+        <Button data-drawer-close icon="x" label={closeLabel} size="sm" variant="glass" />
+      </div>
+      <h2 class="og-dw-title" id={titleId}><slot name="title" /></h2>
+      <div class="og-dw-body"><slot /></div>
+    </GlassSheet>
+  </div>
+</div>
+
+<script>
+  const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])';
+
+  let close: (() => void) | null = null;
+
+  function open(drawer: HTMLElement) {
+    close?.();
+    const panel = drawer.querySelector<HTMLElement>(".og-dw-panel")!;
+    const opener = document.activeElement as HTMLElement | null;
+    const root = document.documentElement;
+    const prevOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    drawer.hidden = false;
+    const raf = requestAnimationFrame(() => drawer.querySelector<HTMLElement>(".og-dw-head [data-drawer-close]")?.focus());
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close?.();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = panel.querySelectorAll<HTMLElement>(FOCUSABLE);
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as Element).closest("[data-drawer-close]")) close?.();
+    };
+    document.addEventListener("keydown", onKey);
+    drawer.addEventListener("click", onClick);
+
+    close = () => {
+      close = null;
+      cancelAnimationFrame(raf);
+      document.removeEventListener("keydown", onKey);
+      drawer.removeEventListener("click", onClick);
+      drawer.hidden = true;
+      root.style.overflow = prevOverflow;
+      opener?.focus({ preventScroll: true });
+    };
+  }
+
+  document.addEventListener("click", (e) => {
+    const trigger = (e.target as Element).closest<HTMLElement>("[data-drawer-open]");
+    const drawer = trigger && document.getElementById(trigger.dataset.drawerOpen!);
+    if (drawer) open(drawer);
+  });
+</script>

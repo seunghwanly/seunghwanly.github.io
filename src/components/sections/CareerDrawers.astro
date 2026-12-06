@@ -1,0 +1,22 @@
+---
+/**
+ * Detail drawers for the company cards in Career.astro, one per company.
+ * Rendered at the end of <body> like ProjectDrawers.
+ */
+import Drawer from "@/components/og/Drawer.astro";
+import { career } from "@/lib/content";
+---
+
+{
+  career.items.map((item, i) => (
+    <Drawer closeLabel={career.closeLabel} id={`career-${i}`}>
+      <Fragment slot="eyebrow">{item.role}</Fragment>
+      <Fragment slot="title">{item.org}</Fragment>
+      <p class="dw-meta">{item.period}</p>
+      <p class="dw-lead">{item.summary}</p>
+      <ul class="dw-tiles">
+        {item.highlights.map((h) => <li>{h}</li>)}
+      </ul>
+    </Drawer>
+  ))
+}

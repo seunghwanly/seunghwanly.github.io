@@ -64,6 +64,9 @@ export type CareerItem = {
   period: string;
   org: string;
   role: string;
+  /** 카드에 보이는 한 문장. 카드가 장식 덩어리라 두세 줄을 넘기지 않습니다. */
+  brief: string;
+  /** 아래부터는 "자세히 보기" drawer 에만 보입니다. */
   summary: string;
   highlights: string[];
 };
@@ -72,7 +75,10 @@ export type ActivityItem = {
   period: string;
   title: string;
   summary: string;
+  /** 제목 자체가 가리키는 곳. */
   href?: string;
+  /** 설명 아래 한 줄로 보이는 링크 묶음. 예: "Goorm  Dart · Flutter" */
+  links?: { source: string; items: { label: string; href: string }[] };
 };
 
 export type CareerCopy = {
@@ -81,7 +87,10 @@ export type CareerCopy = {
   lede: string;
   items: CareerItem[];
   activitiesTitle: string;
+  /** 활동 카드에는 제목만, 기간과 설명은 drawer 에 보입니다. */
   activities: ActivityItem[];
+  openLabel: string;
+  closeLabel: string;
 };
 
 /* ================================================================== *
