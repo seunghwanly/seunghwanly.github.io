@@ -86,14 +86,90 @@ export const career: CareerCopy = {
       brief: "프론트엔드 파트의 기술 의사결정, AI 개발 환경, 장애 대응을 맡고 있어요.",
       summary:
         "콘택트렌즈 브랜드 4개(윙크·하파크리스틴·츄렌즈·젬아워)와 제휴 안경원 804곳을 잇는 O2O 커머스예요. 윙크 앱 로그인 MAU는 8.5만(2026.09), 앱 예약은 월 2~3만 건이에요. 프론트엔드 파트의 기술 의사결정, AI 개발 환경, 장애 대응을 맡고 있어요.",
-      highlights: [
-        "웹 모노레포를 처음 설계하고, 수정된 패키지와 연관된 웹앱만 CI로 검사 (웹앱 4개가 feature 26개 공유)",
-        "디렉터리별 AGENTS.md 설계와 CI 기반 코드 컨벤션 표준화 (AI 공동 작성 커밋 83%, revert 약 1%)",
-        "WDS 공통 패키지화와 4개 웹앱의 디자인 시스템 통합",
-        "브랜드마다 다른 예약 상태 로직을 서버 기준으로 표준화하고 예약상세 구현 통합 (5곳 → 1개)",
-        "태그 기반 선택적 배포와 이전 버전 롤백 체계 구축 (2026.06~09 운영 배포 173회)",
-        "Datadog 에러 주간 수집과 AI 에이전트 기반 수정 PR 자동화 (운영 반영 23건)",
-        "Perfetto로 Android 웹뷰 렌더링 병목을 분석하고 GNB 애니메이션·아이콘 렌더링 최적화 (S24+ GNB 접기 16ms 초과 프레임 32.9% → 1.0%)",
+      groups: [
+        {
+          title: "같은 규칙 아래 두기",
+          cases: [
+            {
+              tag: "구조",
+              period: "2026.03 – 현재",
+              title: "웹 모노레포 설계",
+              problem: "웹이 Vue2·Flutter Web·RN Web 셋으로 흩어져 있었고, 디자인 시스템은 npm 배포와 버전 업을 거쳐야 앱에 반영됐어요.",
+              work: "서버 리소스 단위로 apps·features·packages를 나눠 한 저장소에 모으고, 바뀐 패키지와 그에 의존하는 앱만 CI가 검사하게 했어요.",
+              metrics: [
+                { value: "4 · 26", label: "운영 앱 · 공유 feature", basis: "git · 2026-10-24" },
+                { value: "4.5 → 2.9분", label: "PR 검증 CI 중앙값", basis: "git · 91회 → 100회" },
+              ],
+            },
+            {
+              tag: "AI 환경",
+              period: "2026.04 – 현재",
+              title: "AGENTS.md와 CI 기반 컨벤션",
+              problem: "에이전트가 같은 변환 코드와 같은 실수를 PR마다 반복했어요. 사람 리뷰에 남긴 규칙은 에이전트에게 전해지지 않았어요.",
+              work: "디렉터리별 AGENTS.md에 규약을 두고, 문서가 코드와 어긋나거나 계층 경계를 넘는 의존이 생기면 CI가 막게 했어요.",
+              metrics: [
+                { value: "83.2%", label: "dev 커밋 중 AI 공동 작성", basis: "git · 1,163 / 1,398" },
+                { value: "약 1%", label: "그중 되돌린 커밋", basis: "git · 7~13건" },
+              ],
+            },
+          ],
+        },
+        {
+          title: "브랜드를 하나로",
+          cases: [
+            {
+              tag: "디자인 시스템",
+              period: "2023.06 – 현재",
+              title: "WDS 공통 패키지화",
+              problem: "디자인 시스템이 외부 저장소에 있어 컴포넌트 하나를 고쳐도 배포 → 버전 업 → 앱 반영을 거쳤어요.",
+              work: "Flutter로 설계한 WDS를 React로 확장하고, 기존 @ppb/wds 경로를 facade로 남긴 채 workspace로 옮겨 4개 웹앱이 같은 PR에서 반영받게 했어요.",
+              metrics: [{ value: "40~42개", label: "WDS 컴포넌트", basis: "당시 측정 · Notion" }],
+            },
+            {
+              tag: "통합",
+              period: "2026.07 – 2026.08",
+              title: "예약상세 4브랜드 통합",
+              problem: "4개 브랜드가 같은 주문 상태를 각자 해석해 버그가 브랜드 수만큼 났고, 앱 안 화면이라 문구 하나도 스토어 심사를 기다렸어요.",
+              work: "예약 상태 응답을 steps · current · terminated 세 field로 정의해 백엔드에 반영하고, 화면은 웹앱 하나로 합쳐 앱에서는 WebView로 열었어요.",
+              metrics: [
+                { value: "5곳 → 1개", label: "예약상세 화면", basis: "git" },
+                { value: "−3,493줄", label: "기존 예약상세 제거", basis: "git · ppb-front" },
+              ],
+            },
+          ],
+        },
+        {
+          title: "배포와 운영",
+          cases: [
+            {
+              tag: "배포",
+              period: "2025.12 – 현재",
+              title: "태그 기반 선택적 배포",
+              problem: "main 머지가 곧 운영 배포였고, 배포 직후 이전 빌드를 열어 둔 사용자에게 청크 로드 실패가 났어요.",
+              work: "live 태그로 배포를 떼어 내고 바뀐 앱만 배포했어요. 이전 빌드 파일은 7일 보존하고, 실패하면 로그와 함께 Slack으로 알려요.",
+              metrics: [{ value: "173회", label: "운영 배포 (실패 2회)", basis: "git · 2026.06~09" }],
+            },
+            {
+              tag: "운영",
+              period: "2026.07 – 현재",
+              title: "주간 에러 트리아지 자동화",
+              problem: "에러는 Datadog에 쌓이는데 대시보드를 여는 사람만 알았어요.",
+              work: "주간 에러를 Slack 캔버스에 모으고 에이전트가 분석과 수정 PR까지 올려요. 에이전트가 틀릴 수 있다는 전제로, 사람은 PR 리뷰에서 판단해요.",
+              metrics: [{ value: "23건", label: "머지된 에이전트 수정 PR", basis: "git · 2026.06~10" }],
+            },
+            {
+              tag: "성능",
+              period: "2026.10",
+              title: "Android 웹뷰 프레임 드랍",
+              problem: "홈·스토어가 Flutter 셸 안 웹뷰로 옮겨진 뒤 Galaxy S24+에서 스크롤과 GNB 접기가 버벅였어요.",
+              work: "Perfetto 트레이스를 구간별로 집계해 원인을 아이콘 비용과 레이아웃 구조로 나누고, 아이콘 saveLayer 제거 · GNB SlideTransition · 가려진 웹뷰 정지로 고쳤어요.",
+              metrics: [
+                { value: "32.9 → 1.0%", label: "GNB 접기 16ms 초과 프레임", basis: "당시 측정 · S24+, 세 변경 합산" },
+                { value: "23.3 → 3.0%", label: "스토어 스크롤 16ms 초과", basis: "당시 측정 · S24+" },
+              ],
+            },
+          ],
+        },
       ],
     },
     {
@@ -103,10 +179,35 @@ export const career: CareerCopy = {
       brief: "AI 토플 채점 서비스 TestGlider의 첫 모바일 앱을 개발하고 출시했어요.",
       summary:
         "AI 토플 채점 서비스 TestGlider의 첫 모바일 앱을 개발하고 출시했어요. 플랫폼개발팀에서 2022.08부터 모바일 파트 리드를 맡았어요.",
-      highlights: [
-        "웹 서비스를 분석해 TOEFL Speaking·Listening 모바일 앱 개발과 출시 (2022.08 첫 출시)",
-        "in_app_purchase fork와 신규 Billing API 대응으로 인앱결제 정상화",
-        "Speaking 음원 FLAC 압축·44.1kHz 표준화로 웹·앱 AI 평가 일관성 확보 (음원 용량 3.4MB → 340KB)",
+      groups: [
+        {
+          title: "첫 모바일 앱",
+          cases: [
+            {
+              tag: "출시",
+              period: "2022.03 – 2022.08",
+              title: "TestGlider 앱 출시",
+              problem: "웹으로만 있던 TOEFL 학습 서비스를 3~4개월 안에 앱으로 내야 했어요.",
+              work: "웹 전체를 옮기는 대신 Speaking·Listening으로 범위를 좁히고, Flutter와 GetX 3계층 구조로 만들었어요.",
+              metrics: [{ value: "2022.08", label: "첫 앱 출시", basis: "git" }],
+            },
+            {
+              tag: "결제",
+              period: "2022.06",
+              title: "인앱결제 라이브러리 fork",
+              problem: "Play Store 정책 변경으로 인앱결제 조회가 막혔고, 라이브러리 업데이트는 언제 나올지 알 수 없었어요.",
+              work: "복구 시점을 직접 정하려고 in_app_purchase를 fork해 BillingClient 5.1.0에 맞추고 결제를 정상화했어요.",
+            },
+            {
+              tag: "AI 평가",
+              period: "2022.07",
+              title: "Speaking 음원 표준화",
+              problem: "업로드가 느리다는 신고와 웹·앱의 AI 점수가 다르다는 신고를 따로 받고 있었는데, 원인은 모델 입력 스펙 하나였어요.",
+              work: "FFmpeg로 FLAC 무손실 압축과 44.1kHz 표준화를 적용해 같은 발음에 같은 점수가 나오게 했어요.",
+              metrics: [{ value: "3.4MB → 340KB", label: "음원 용량", basis: "당시 측정" }],
+            },
+          ],
+        },
       ],
     },
   ],
@@ -139,6 +240,7 @@ export const career: CareerCopy = {
   ],
   openLabel: "자세히 보기",
   closeLabel: "닫기",
+  caseLabels: { problem: "문제", work: "한 일" },
 };
 
 /* ================================================================== *
@@ -194,6 +296,10 @@ export const projects: ProjectsCopy = {
         { value: "9.1 → 3.4분", label: "PR 검증 CI 상위 25% 구간", basis: "git · 같은 기간" },
       ],
       note: "츄렌즈 자사몰·주문서·윙크 웹이 인증·상품·주문 feature를 공유해요. feature 하나를 고치면 여러 앱이 영향을 받으니, 의존하는 앱까지 CI가 함께 검사하게 했어요.",
+      diagram: {
+        alt: "이전에는 Vue2, Flutter Web, RN Web 웹앱이 따로 있었고 디자인 시스템 저장소가 npm 배포와 버전 업을 거쳐 반영됐어요. 지금은 한 저장소 안에서 apps 4개가 features 26개를, features가 packages 9개를 쓰고, features는 하나의 서버 endpoint를 호출해요.",
+        caption: "서비스는 여럿이지만 서버는 하나라서, 클라이언트도 서버 리소스 단위(features)로 나눴어요.",
+      },
     },
     {
       id: "membership",
@@ -228,6 +334,10 @@ export const projects: ProjectsCopy = {
         { value: "79.3%", label: "전 브랜드 적용 주 세션 전환", basis: "datadog · 7,541 / 9,505, 9/28~10/02" },
         { value: "−13,056줄", label: "구 매장연동 경로 제거", basis: "git · #1809, 2026-11-12" },
       ],
+      diagram: {
+        alt: "4개 브랜드의 로그인·가입 진입에서 유저 유형을 판정해 신규 유저와 기존 유저로 나누고, member-web 통합 가입 플로우의 통합 동의, 본인확인 안내, KCP PASS 본인인증, 완료(통합멤버십) 단계를 거쳐요. 하위 버전 앱은 차단 정책으로 막고, 라이브 첫 주 10,030 세션 중 7,793 세션이 완료했어요.",
+        caption: "유저 유형별로 플로우를 나누고, 본인인증을 가입의 필수 단계로 뒀어요.",
+      },
     },
     {
       id: "agent-harness",
@@ -261,6 +371,10 @@ export const projects: ProjectsCopy = {
         { value: "24개", label: "AGENTS.md (루트 1 · 영역 3 · workspace 20)", basis: "git · 2026-10-24" },
       ],
       note: "커밋 트레일러는 AI가 참여했다는 뜻이지 혼자 썼다는 뜻이 아니에요. 하니스 이전과 비교할 기준이 없어서 'AGENTS.md 덕분에'라는 인과는 주장하지 않아요. 에이전트 수정을 검증하는 방법은 아직 찾는 중이에요.",
+      diagram: {
+        alt: "이슈를 받은 에이전트가 CLAUDE.md 진입점과 AGENTS.md 24개를 읽고 PR을 올려요. CI harness gates가 계층 경계를 넘는 의존과 없어진 경로를 가리키는 문서를 검사해, 위반이면 차단해 에이전트가 다시 고치고, 통과하면 n8n이 관련자를 태그해 사람이 리뷰하고 머지해요.",
+        caption: "규칙은 에이전트가 읽는 파일에 두고, 그 파일이 코드와 맞는지는 CI가 검사해요.",
+      },
     },
   ],
 };

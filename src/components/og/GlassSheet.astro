@@ -79,6 +79,9 @@ const { as: Tag = "div", class: className } = Astro.props;
   if (lensSupported) {
     let seq = 0;
     for (const sheet of document.querySelectorAll<HTMLElement>(".og-sheet")) {
+      // A Drawer scrolls inside its sheet, and a live backdrop filter there is
+      // redrawn every scroll frame. Its scrim blurs the page instead.
+      if (sheet.closest(".og-dw")) continue;
       const id = `ogls${seq++}`;
       let last = "";
       const draw = () => {

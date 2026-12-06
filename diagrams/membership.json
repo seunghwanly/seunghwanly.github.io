@@ -1,0 +1,23 @@
+[
+{"type":"rectangle","id":"in","x":0,"y":40,"width":200,"height":64,"roundness":{"type":3},"backgroundColor":"#f1f3f5","fillStyle":"solid","strokeColor":"#495057","label":{"text":"로그인 · 가입 진입\n4개 브랜드","fontSize":18}},
+{"type":"arrow","id":"a1","x":204,"y":72,"width":62,"height":0,"points":[[0,0],[62,0]],"endArrowhead":"arrow"},
+{"type":"diamond","id":"ty","x":270,"y":12,"width":180,"height":120,"backgroundColor":"#fff3bf","fillStyle":"solid","strokeColor":"#e8590c","label":{"text":"유저 유형\n판정","fontSize":18}},
+{"type":"arrow","id":"a2","x":454,"y":60,"width":76,"height":-24,"points":[[0,0],[76,-24]],"endArrowhead":"arrow"},
+{"type":"arrow","id":"a3","x":454,"y":86,"width":76,"height":26,"points":[[0,0],[76,26]],"endArrowhead":"arrow"},
+{"type":"rectangle","id":"nw","x":534,"y":8,"width":200,"height":52,"roundness":{"type":3},"backgroundColor":"#d0e2ff","fillStyle":"solid","strokeColor":"#1b64da","label":{"text":"신규 유저","fontSize":18}},
+{"type":"rectangle","id":"ex","x":534,"y":86,"width":200,"height":52,"roundness":{"type":3},"backgroundColor":"#d0e2ff","fillStyle":"solid","strokeColor":"#1b64da","label":{"text":"기존 유저","fontSize":18}},
+{"type":"text","id":"bm","x":534,"y":148,"text":"29CM · 무신사 통합 로그인 벤치마킹","fontSize":14,"strokeColor":"#757575"},
+{"type":"rectangle","id":"zone","x":0,"y":200,"width":760,"height":170,"roundness":{"type":3},"backgroundColor":"#e7f0ff","fillStyle":"solid","strokeColor":"#1b64da","strokeWidth":1,"strokeStyle":"dashed"},
+{"type":"text","id":"zt","x":20,"y":212,"text":"member-web 통합 가입 플로우 · 유저 유형별로 분기","fontSize":16,"strokeColor":"#1b64da"},
+{"type":"arrow","id":"a4","x":634,"y":172,"width":0,"height":26,"points":[[0,0],[0,26]],"strokeColor":"#1b64da","endArrowhead":"arrow"},
+{"type":"rectangle","id":"s1","x":20,"y":260,"width":160,"height":76,"roundness":{"type":3},"backgroundColor":"#ffffff","fillStyle":"solid","strokeColor":"#1b64da","label":{"text":"통합 동의","fontSize":18}},
+{"type":"arrow","id":"b1","x":184,"y":298,"width":28,"height":0,"points":[[0,0],[28,0]],"endArrowhead":"arrow"},
+{"type":"rectangle","id":"s2","x":216,"y":260,"width":160,"height":76,"roundness":{"type":3},"backgroundColor":"#ffffff","fillStyle":"solid","strokeColor":"#1b64da","label":{"text":"본인확인 안내","fontSize":18}},
+{"type":"arrow","id":"b2","x":380,"y":298,"width":28,"height":0,"points":[[0,0],[28,0]],"endArrowhead":"arrow"},
+{"type":"rectangle","id":"s3","x":412,"y":260,"width":160,"height":76,"roundness":{"type":3},"backgroundColor":"#e5dbff","fillStyle":"solid","strokeColor":"#7048e8","label":{"text":"KCP PASS\n본인인증","fontSize":18}},
+{"type":"arrow","id":"b3","x":576,"y":298,"width":28,"height":0,"points":[[0,0],[28,0]],"endArrowhead":"arrow"},
+{"type":"rectangle","id":"s4","x":608,"y":260,"width":136,"height":76,"roundness":{"type":3},"backgroundColor":"#c3fae8","fillStyle":"solid","strokeColor":"#0ca678","label":{"text":"완료\n통합멤버십","fontSize":18}},
+{"type":"rectangle","id":"old","x":0,"y":410,"width":360,"height":60,"roundness":{"type":3},"backgroundColor":"#ffe3e3","fillStyle":"solid","strokeColor":"#e03131","label":{"text":"하위 버전 앱 → 차단 정책","fontSize":18}},
+{"type":"rectangle","id":"fn","x":400,"y":410,"width":360,"height":60,"roundness":{"type":3},"backgroundColor":"#f1f3f5","fillStyle":"solid","strokeColor":"#495057","label":{"text":"첫 주 10,030 세션 → 7,793 완료","fontSize":18}},
+{"type":"text","id":"fnt","x":400,"y":480,"text":"datadog 퍼널 · 9/22~9/28 · 77.7%","fontSize":14,"strokeColor":"#757575"}
+]

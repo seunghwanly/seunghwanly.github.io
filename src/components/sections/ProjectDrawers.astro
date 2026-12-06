@@ -29,6 +29,14 @@ import { projects } from "@/lib/content";
           <div class="dw-block">
             <h3>{projects.headings.decision}</h3>
             <p>{p.decision}</p>
+            {p.diagram ? (
+              <figure class="dw-figure">
+                <a class="dw-figure-scroll" href={`/diagrams/${p.id}.svg`} rel="noopener" target="_blank">
+                  <img alt={p.diagram.alt} decoding="async" loading="lazy" src={`/diagrams/${p.id}.svg`} />
+                </a>
+                <figcaption>{p.diagram.caption}</figcaption>
+              </figure>
+            ) : null}
           </div>
           <div class="dw-block">
             <h3>{projects.headings.work}</h3>

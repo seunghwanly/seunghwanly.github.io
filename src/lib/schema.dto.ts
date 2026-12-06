@@ -68,7 +68,19 @@ export type CareerItem = {
   brief: string;
   /** 아래부터는 "자세히 보기" drawer 에만 보입니다. */
   summary: string;
-  highlights: string[];
+  /** 이력서 한 줄을 문제 → 한 일 → 숫자로 풀어 쓴 사례를 주제별로 묶습니다. */
+  groups: { title: string; cases: CareerCase[] }[];
+};
+
+export type CareerCase = {
+  /** 사례 위에 작게 붙는 분야. 예: "구조", "배포". */
+  tag: string;
+  period: string;
+  title: string;
+  problem: string;
+  work: string;
+  /** 지식그래프 결과 노트의 등급(git·datadog·당시 측정)만 씁니다. */
+  metrics?: Metric[];
 };
 
 export type ActivityItem = {
@@ -91,6 +103,7 @@ export type CareerCopy = {
   activities: ActivityItem[];
   openLabel: string;
   closeLabel: string;
+  caseLabels: { problem: string; work: string };
 };
 
 /* ================================================================== *
@@ -125,6 +138,8 @@ export type Project = {
   work: string[];
   results: Metric[];
   note?: string;
+  /** "판단" 아래에 붙는 그림. 원본은 `diagrams/<id>.excalidraw`, 화면용은 `public/diagrams/<id>.svg`. */
+  diagram?: { alt: string; caption: string };
 };
 
 export type ProjectsCopy = {

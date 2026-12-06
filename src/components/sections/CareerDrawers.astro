@@ -14,9 +14,39 @@ import { career } from "@/lib/content";
       <Fragment slot="title">{item.org}</Fragment>
       <p class="dw-meta">{item.period}</p>
       <p class="dw-lead">{item.summary}</p>
-      <ul class="dw-tiles">
-        {item.highlights.map((h) => <li>{h}</li>)}
-      </ul>
+      {item.groups.map((g) => (
+        <section class="cs-group">
+          <h3>{g.title}</h3>
+          <div class="cs-grid">
+            {g.cases.map((c) => (
+              <article class="cs">
+                <p class="cs-top">
+                  <span class="cs-tag">{c.tag}</span>
+                  <span class="cs-period">{c.period}</span>
+                </p>
+                <h4>{c.title}</h4>
+                <dl class="cs-body">
+                  <dt>{career.caseLabels.problem}</dt>
+                  <dd>{c.problem}</dd>
+                  <dt>{career.caseLabels.work}</dt>
+                  <dd>{c.work}</dd>
+                </dl>
+                {c.metrics ? (
+                  <ul class="cs-metrics">
+                    {c.metrics.map((m) => (
+                      <li>
+                        <b>{m.value}</b>
+                        <span class="label">{m.label}</span>
+                        <span class="basis">{m.basis}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
     </Drawer>
   ))
 }
