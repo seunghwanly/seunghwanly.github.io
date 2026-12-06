@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Starfield } from "@/components/starfield";
 import { site } from "@/lib/content";
 import "./globals.css";
 
@@ -45,10 +44,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#04050b",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#17191e" },
+  ],
   viewportFit: "cover",
 };
+
+/** Runs before paint: picks the saved or system theme and turns on scroll reveals. */
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.dataset.theme=t;d.classList.add("js");}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -56,13 +61,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link crossOrigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+        <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet" />
+      </head>
       <body>
-        <Starfield />
-        <a
-          className="card fixed top-3 left-3 z-1000 -translate-y-[160%] px-4 py-2.5 text-body text-ink focus:translate-y-0 print:hidden"
-          href="#main-content"
-        >
+        <a className="skip-link" href="#main-content">
           {site.skipToContent}
         </a>
         {children}
