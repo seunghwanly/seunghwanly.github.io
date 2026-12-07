@@ -24,17 +24,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 1810291324,
+      "seed": 1390073561,
       "version": 2,
-      "versionNonce": 491951684,
+      "versionNonce": 1973687927,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "dlGZgo9Y3xZK53twghuRe"
+          "id": "F_v6JxZX7PYU7Zbsw_qUM"
         }
       ],
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false
     },
@@ -57,12 +57,12 @@
       "frameId": null,
       "index": "a1",
       "roundness": null,
-      "seed": 1315380036,
+      "seed": 2114281271,
       "version": 2,
-      "versionNonce": 125558780,
+      "versionNonce": 925364345,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false,
       "points": [
@@ -101,17 +101,17 @@
       "frameId": null,
       "index": "a2",
       "roundness": null,
-      "seed": 60697340,
+      "seed": 1458344889,
       "version": 2,
-      "versionNonce": 649014724,
+      "versionNonce": 602419095,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "3NlURKvxu5dnzBjI9ogmg"
+          "id": "Cjfu1hl7S021VaX69mMS6"
         }
       ],
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false
     },
@@ -134,12 +134,12 @@
       "frameId": null,
       "index": "a3",
       "roundness": null,
-      "seed": 753603268,
+      "seed": 1252155479,
       "version": 2,
-      "versionNonce": 1098285180,
+      "versionNonce": 296057177,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false,
       "points": [
@@ -178,12 +178,12 @@
       "frameId": null,
       "index": "a4",
       "roundness": null,
-      "seed": 957836156,
+      "seed": 1869853849,
       "version": 2,
-      "versionNonce": 395105604,
+      "versionNonce": 1619797175,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false,
       "points": [
@@ -224,17 +224,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 386144836,
+      "seed": 977419639,
       "version": 2,
-      "versionNonce": 340332796,
+      "versionNonce": 1497294393,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "mQecLOqTNzyZq42BkRfhY"
+          "id": "FhWS0uXnxuuc1i0Elbyig"
         }
       ],
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false
     },
@@ -259,17 +259,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 1586797564,
+      "seed": 807647609,
       "version": 2,
-      "versionNonce": 2101972164,
+      "versionNonce": 187987415,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "mxoghcG9DSNP1l37Z1kMh"
+          "id": "7JlrTZHyJAV42vBnjk4kO"
         }
       ],
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false
     },
@@ -292,12 +292,12 @@
       "frameId": null,
       "index": "a7",
       "roundness": null,
-      "seed": 2005938628,
+      "seed": 539588247,
       "version": 2,
-      "versionNonce": 2138411388,
+      "versionNonce": 1222096665,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false,
       "text": "29CM · 무신사 통합 로그인 벤치마킹",
@@ -331,12 +331,12 @@
       "roundness": {
         "type": 3
       },
-      "seed": 773307516,
+      "seed": 1782587993,
       "version": 2,
-      "versionNonce": 159601732,
+      "versionNonce": 452305655,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false
     },
@@ -345,7 +345,7 @@
       "type": "text",
       "x": 20,
       "y": 212,
-      "width": 336.5218200683594,
+      "width": 302.9677429199219,
       "height": 18.4,
       "angle": 0,
       "strokeColor": "#1b64da",
@@ -359,21 +359,21 @@
       "frameId": null,
       "index": "a9",
       "roundness": null,
-      "seed": 766335300,
+      "seed": 1930202039,
       "version": 2,
-      "versionNonce": 1111359996,
+      "versionNonce": 1927506937,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false,
-      "text": "member-web 통합 가입 플로우 · 유저 유형별로 분기",
+      "text": "회원 웹앱 통합 가입 플로우 · 유저 유형별로 분기",
       "fontSize": 16,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "member-web 통합 가입 플로우 · 유저 유형별로 분기",
+      "originalText": "회원 웹앱 통합 가입 플로우 · 유저 유형별로 분기",
       "autoResize": true,
       "lineHeight": 1.15
     },
@@ -396,12 +396,12 @@
       "frameId": null,
       "index": "aA",
       "roundness": null,
-      "seed": 1365429500,
+      "seed": 2057072441,
       "version": 2,
-      "versionNonce": 169356228,
+      "versionNonce": 810822679,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false,
       "points": [
@@ -442,17 +442,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 79270084,
+      "seed": 1594883287,
       "version": 2,
-      "versionNonce": 1671717500,
+      "versionNonce": 1332053209,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "qNadn6_SGc0B0ni-ZAZ-6"
+          "id": "9LRzREk1mUD8ZGg_gxW8S"
         }
       ],
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false
     },
@@ -475,12 +475,12 @@
       "frameId": null,
       "index": "aC",
       "roundness": null,
-      "seed": 1777847676,
+      "seed": 1469849625,
       "version": 2,
-      "versionNonce": 1629885252,
+      "versionNonce": 1732546871,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false,
       "points": [
@@ -521,17 +521,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 743626820,
+      "seed": 399002103,
       "version": 2,
-      "versionNonce": 980071164,
+      "versionNonce": 166822329,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "9UwiM9yu6fvp5UVpVXCq3"
+          "id": "GQuA0ps98nI2axzacQIC5"
         }
       ],
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false
     },
@@ -554,12 +554,12 @@
       "frameId": null,
       "index": "aE",
       "roundness": null,
-      "seed": 421051900,
+      "seed": 1597158649,
       "version": 2,
-      "versionNonce": 2097875652,
+      "versionNonce": 1764446807,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false,
       "points": [
@@ -600,17 +600,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 811020228,
+      "seed": 1782182679,
       "version": 2,
-      "versionNonce": 1964176252,
+      "versionNonce": 262857369,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "3YCS1x0aa0QtVB66eUFz3"
+          "id": "QXWMtwbWaTAHleBrrN3W6"
         }
       ],
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false
     },
@@ -633,12 +633,12 @@
       "frameId": null,
       "index": "aG",
       "roundness": null,
-      "seed": 130522748,
+      "seed": 1692642777,
       "version": 2,
-      "versionNonce": 1348801092,
+      "versionNonce": 1054666615,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false,
       "points": [
@@ -679,17 +679,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 1894029124,
+      "seed": 249133111,
       "version": 2,
-      "versionNonce": 568271868,
+      "versionNonce": 1564813177,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "HC_bhG92lynz-_rXWxqlp"
+          "id": "BeMtJOzSc7nXXm2J7ERKl"
         }
       ],
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false
     },
@@ -714,17 +714,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 1858498300,
+      "seed": 2143455929,
       "version": 2,
-      "versionNonce": 1242704324,
+      "versionNonce": 1654515863,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "6fVJIjXLtNQOOhQcLaw0q"
+          "id": "7jQH4lJjdIdlaHakU0U_j"
         }
       ],
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false
     },
@@ -749,17 +749,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 442044100,
+      "seed": 998988119,
       "version": 2,
-      "versionNonce": 919684220,
+      "versionNonce": 218353753,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "29hyrIVlZGzTqu-LIfsp6"
+          "id": "goU8lTwOqjHoUYsBTcXW5"
         }
       ],
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false
     },
@@ -782,12 +782,12 @@
       "frameId": null,
       "index": "aK",
       "roundness": null,
-      "seed": 513224572,
+      "seed": 410176409,
       "version": 2,
-      "versionNonce": 1295012164,
+      "versionNonce": 304266679,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587504,
+      "updated": 1796681939538,
       "link": null,
       "locked": false,
       "text": "datadog 퍼널 · 9/22~9/28 · 77.7%",
@@ -801,7 +801,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "dlGZgo9Y3xZK53twghuRe",
+      "id": "F_v6JxZX7PYU7Zbsw_qUM",
       "type": "text",
       "x": 35.503074645996094,
       "y": 51.3,
@@ -819,12 +819,12 @@
       "frameId": null,
       "index": "aL",
       "roundness": null,
-      "seed": 430658812,
+      "seed": 616193337,
       "version": 3,
-      "versionNonce": 1392282108,
+      "versionNonce": 286251513,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587505,
+      "updated": 1796681939541,
       "link": null,
       "locked": false,
       "text": "로그인 · 가입 진입\n4개 브랜드",
@@ -838,7 +838,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "3NlURKvxu5dnzBjI9ogmg",
+      "id": "Cjfu1hl7S021VaX69mMS6",
       "type": "text",
       "x": 326.3595275878906,
       "y": 51.3,
@@ -856,12 +856,12 @@
       "frameId": null,
       "index": "aM",
       "roundness": null,
-      "seed": 669996412,
+      "seed": 600591897,
       "version": 3,
-      "versionNonce": 1348871108,
+      "versionNonce": 736992791,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587505,
+      "updated": 1796681939541,
       "link": null,
       "locked": false,
       "text": "유저 유형\n판정",
@@ -875,7 +875,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "mQecLOqTNzyZq42BkRfhY",
+      "id": "FhWS0uXnxuuc1i0Elbyig",
       "type": "text",
       "x": 600.3595275878906,
       "y": 23.65,
@@ -893,12 +893,12 @@
       "frameId": null,
       "index": "aN",
       "roundness": null,
-      "seed": 1054819836,
+      "seed": 1361912569,
       "version": 3,
-      "versionNonce": 1800530556,
+      "versionNonce": 164901593,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587505,
+      "updated": 1796681939541,
       "link": null,
       "locked": false,
       "text": "신규 유저",
@@ -912,7 +912,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "mxoghcG9DSNP1l37Z1kMh",
+      "id": "7JlrTZHyJAV42vBnjk4kO",
       "type": "text",
       "x": 600.3595275878906,
       "y": 101.65,
@@ -930,12 +930,12 @@
       "frameId": null,
       "index": "aO",
       "roundness": null,
-      "seed": 1132275324,
+      "seed": 1231051737,
       "version": 3,
-      "versionNonce": 452266820,
+      "versionNonce": 1390396215,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587505,
+      "updated": 1796681939541,
       "link": null,
       "locked": false,
       "text": "기존 유저",
@@ -949,7 +949,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "qNadn6_SGc0B0ni-ZAZ-6",
+      "id": "9LRzREk1mUD8ZGg_gxW8S",
       "type": "text",
       "x": 66.35952758789062,
       "y": 287.65,
@@ -967,12 +967,12 @@
       "frameId": null,
       "index": "aP",
       "roundness": null,
-      "seed": 713750268,
+      "seed": 1283029177,
       "version": 3,
-      "versionNonce": 52902652,
+      "versionNonce": 509243321,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587505,
+      "updated": 1796681939541,
       "link": null,
       "locked": false,
       "text": "통합 동의",
@@ -986,7 +986,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "9UwiM9yu6fvp5UVpVXCq3",
+      "id": "GQuA0ps98nI2axzacQIC5",
       "type": "text",
       "x": 246.78953552246094,
       "y": 287.65,
@@ -1004,12 +1004,12 @@
       "frameId": null,
       "index": "aQ",
       "roundness": null,
-      "seed": 9090940,
+      "seed": 1276901785,
       "version": 3,
-      "versionNonce": 305857220,
+      "versionNonce": 1586512983,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587505,
+      "updated": 1796681939541,
       "link": null,
       "locked": false,
       "text": "본인확인 안내",
@@ -1023,7 +1023,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "3YCS1x0aa0QtVB66eUFz3",
+      "id": "QXWMtwbWaTAHleBrrN3W6",
       "type": "text",
       "x": 447.64599609375,
       "y": 277.3,
@@ -1041,12 +1041,12 @@
       "frameId": null,
       "index": "aR",
       "roundness": null,
-      "seed": 1908303868,
+      "seed": 964386425,
       "version": 3,
-      "versionNonce": 83786620,
+      "versionNonce": 1153831065,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587505,
+      "updated": 1796681939541,
       "link": null,
       "locked": false,
       "text": "KCP PASS\n본인인증",
@@ -1060,7 +1060,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "HC_bhG92lynz-_rXWxqlp",
+      "id": "BeMtJOzSc7nXXm2J7ERKl",
       "type": "text",
       "x": 637.0750198364258,
       "y": 277.3,
@@ -1078,12 +1078,12 @@
       "frameId": null,
       "index": "aS",
       "roundness": null,
-      "seed": 1378355324,
+      "seed": 324740953,
       "version": 3,
-      "versionNonce": 752224836,
+      "versionNonce": 1590927735,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587505,
+      "updated": 1796681939541,
       "link": null,
       "locked": false,
       "text": "완료\n통합멤버십",
@@ -1097,7 +1097,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "6fVJIjXLtNQOOhQcLaw0q",
+      "id": "7jQH4lJjdIdlaHakU0U_j",
       "type": "text",
       "x": 88.4325942993164,
       "y": 429.65,
@@ -1115,12 +1115,12 @@
       "frameId": null,
       "index": "aT",
       "roundness": null,
-      "seed": 629774588,
+      "seed": 873387065,
       "version": 3,
-      "versionNonce": 991538172,
+      "versionNonce": 1657443705,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587505,
+      "updated": 1796681939541,
       "link": null,
       "locked": false,
       "text": "하위 버전 앱 → 차단 정책",
@@ -1134,7 +1134,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "29hyrIVlZGzTqu-LIfsp6",
+      "id": "goU8lTwOqjHoUYsBTcXW5",
       "type": "text",
       "x": 459.23777770996094,
       "y": 429.65,
@@ -1152,12 +1152,12 @@
       "frameId": null,
       "index": "aU",
       "roundness": null,
-      "seed": 660937084,
+      "seed": 1601824025,
       "version": 3,
-      "versionNonce": 1571037636,
+      "versionNonce": 1961777815,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587505,
+      "updated": 1796681939541,
       "link": null,
       "locked": false,
       "text": "첫 주 10,030 세션 → 7,793 완료",
