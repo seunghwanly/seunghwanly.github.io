@@ -85,6 +85,16 @@ const titleId = `${id}-title`;
     };
   }
 
+  // Pretendard comes in unicode-range chunks and a hidden drawer's text loads none
+  // of them, so a drawer opened in a fallback face and swapped ~0.6s later.
+  // Fetch its chunks once the page is idle.
+  const warmFonts = () => {
+    const text = [...new Set([...document.querySelectorAll(".og-dw")].map((d) => d.textContent ?? "").join(""))].join("");
+    document.fonts.load('16px "Pretendard Variable"', text).catch(() => {});
+  };
+  if ("requestIdleCallback" in window) requestIdleCallback(warmFonts, { timeout: 3000 });
+  else setTimeout(warmFonts, 1500);
+
   document.addEventListener("click", (e) => {
     const trigger = (e.target as Element).closest<HTMLElement>("[data-drawer-open]");
     const drawer = trigger && document.getElementById(trigger.dataset.drawerOpen!);
