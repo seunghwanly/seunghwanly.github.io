@@ -57,7 +57,7 @@ export const identity: IdentityCopy = {
   ],
   principlesLabel: "일하는 원칙",
   principles: [
-    "소단위 배포",
+    "작은 단위 배포",
     "점진적 전환",
     "지표 기반 결정",
   ],
