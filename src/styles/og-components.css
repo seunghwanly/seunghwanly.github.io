@@ -109,6 +109,32 @@ button.og-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 
 [data-theme="dark"] .og-lg-inner { opacity: .3; }
 [data-theme="dark"] .og-lg-spill { opacity: .08; }
 [data-theme="dark"] .og-lg-face-sheen { opacity: .2; }
+/* Light glass for phones (glassLayersLite): stroke and fill opacity only, since
+   opacity on an SVG element would paint it offscreen like the filters it replaces. */
+.og-lg { --lg-shadow: var(--glow-3); --lg-mid: var(--glow-3); }
+[data-theme="dark"] .og-lg { --lg-shadow: #000; --lg-mid: #000; }
+.og-lgl-shadow { fill-opacity: .4; }
+.og-lgl-wash { stroke-opacity: .3; }
+.og-lgl-hue { stroke-opacity: .42; }
+.og-lgl-light { stroke-opacity: .7; }
+.og-lgl-mid { stroke-opacity: .18; }
+.og-lgl-lip { stroke-opacity: .9; }
+.og-lgl-inner { stroke-opacity: .2; }
+.og-lgl-inner2 { stroke-opacity: .32; }
+.og-lgl-spill { stroke-opacity: .14; }
+.og-lgl-spill2 { stroke-opacity: .06; }
+.og-lgl-edge { stroke-opacity: .55; }
+[data-theme="dark"] .og-lgl-shadow { fill-opacity: .6; }
+[data-theme="dark"] .og-lgl-wash { stroke-opacity: .06; }
+[data-theme="dark"] .og-lgl-hue { stroke-opacity: .32; }
+[data-theme="dark"] .og-lgl-light { stroke-opacity: .35; }
+[data-theme="dark"] .og-lgl-mid { stroke-opacity: .3; }
+[data-theme="dark"] .og-lgl-lip { stroke-opacity: .45; }
+[data-theme="dark"] .og-lgl-inner { stroke-opacity: .06; }
+[data-theme="dark"] .og-lgl-inner2 { stroke-opacity: .1; }
+[data-theme="dark"] .og-lgl-spill { stroke-opacity: .04; }
+[data-theme="dark"] .og-lgl-spill2 { stroke-opacity: .02; }
+[data-theme="dark"] .og-lgl-sheen { fill-opacity: .2; }
 .og-lg-fluid { display: block; }
 .og-lg-flow { position: relative; z-index: 1; }
 .og-lg-flow > .og-lg-title + .og-lg-desc { margin-top: var(--space-2); }

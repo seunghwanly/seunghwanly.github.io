@@ -51,7 +51,13 @@ const blobStyle =
 </Tag>
 
 <script>
-  import { BLOB_PAD, BLOBS, glassLayers, type Shape } from "./liquid-glass";
+  import { BLOB_PAD, BLOBS, glassLayers, glassLayersLite, type Shape } from "./liquid-glass";
+
+  // Phones get the light glass: the full one's filters and masks need hundreds
+  // of MB at 3x and iOS Safari kills the tab (see glassLayersLite).
+  const lite = matchMedia("(pointer: coarse), (max-width: 959px)");
+  const redraws: Array<() => void> = [];
+  lite.addEventListener("change", () => redraws.forEach((r) => r()));
 
   let seq = 0;
   for (const el of document.querySelectorAll<HTMLElement>(".og-lg")) {
@@ -77,12 +83,13 @@ const blobStyle =
         el.style.paddingTop = `${Math.round(top * h) + BLOB_PAD}px`;
         el.style.paddingBottom = "0";
       }
-      const key = `${w}x${h}`;
+      const key = `${w}x${h}${lite.matches ? "l" : ""}`;
       if (!w || !h || key === last) return;
       last = key;
-      layers.innerHTML = glassLayers(id, w, h, shape, flip);
+      layers.innerHTML = (lite.matches ? glassLayersLite : glassLayers)(id, w, h, shape, flip);
     };
     draw();
+    redraws.push(draw);
     const ro = new ResizeObserver(draw);
     ro.observe(el);
     if (blob) ro.observe(flow);
