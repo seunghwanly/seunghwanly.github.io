@@ -6,7 +6,7 @@
 {"type":"arrow","id":"a3","x":454,"y":86,"width":76,"height":26,"points":[[0,0],[76,26]],"endArrowhead":"arrow"},
 {"type":"rectangle","id":"nw","x":534,"y":8,"width":200,"height":52,"roundness":{"type":3},"backgroundColor":"#d0e2ff","fillStyle":"solid","strokeColor":"#1b64da","label":{"text":"신규 유저","fontSize":18}},
 {"type":"rectangle","id":"ex","x":534,"y":86,"width":200,"height":52,"roundness":{"type":3},"backgroundColor":"#d0e2ff","fillStyle":"solid","strokeColor":"#1b64da","label":{"text":"기존 유저","fontSize":18}},
-{"type":"text","id":"bm","x":534,"y":148,"text":"29CM · 무신사 통합 로그인 벤치마킹","fontSize":14,"strokeColor":"#757575"},
+{"type":"text","id":"bm","x":534,"y":148,"text":"통합 로그인 사례 벤치마킹","fontSize":14,"strokeColor":"#757575"},
 {"type":"rectangle","id":"zone","x":0,"y":200,"width":760,"height":170,"roundness":{"type":3},"backgroundColor":"#e7f0ff","fillStyle":"solid","strokeColor":"#1b64da","strokeWidth":1,"strokeStyle":"dashed"},
 {"type":"text","id":"zt","x":20,"y":212,"text":"회원 웹앱 통합 가입 플로우 · 유저 유형별로 분기","fontSize":16,"strokeColor":"#1b64da"},
 {"type":"arrow","id":"a4","x":634,"y":172,"width":0,"height":26,"points":[[0,0],[0,26]],"strokeColor":"#1b64da","endArrowhead":"arrow"},
