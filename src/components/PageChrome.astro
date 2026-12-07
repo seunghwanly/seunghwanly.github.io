@@ -77,7 +77,9 @@ const { sections, navLabel, toLight, toDark } = Astro.props;
     (entries) => {
       for (const e of entries) if (e.isIntersecting) (e.target as HTMLElement).dataset.inview = "true";
     },
-    { threshold: 0.18 },
+    // Any part of a section 12% above the bottom edge counts. A ratio threshold
+    // never fires for a section several screens tall, which left it blank on phones.
+    { rootMargin: "0px 0px -12% 0px", threshold: 0 },
   );
   const current = new IntersectionObserver(
     (entries) => {

@@ -74,7 +74,12 @@ const { as: Tag = "div", class: className } = Astro.props;
   };
 
   // Safari parses url() in backdrop-filter but does not draw it, so test for Chromium too.
-  const lensSupported = /Chrome\//.test(navigator.userAgent) && CSS.supports("backdrop-filter", "url(#a)");
+  // Phones skip the lens: every card redraws its displaced backdrop on each scroll
+  // frame, which a phone GPU cannot keep up with. The plain blur stays.
+  const lensSupported =
+    /Chrome\//.test(navigator.userAgent) &&
+    CSS.supports("backdrop-filter", "url(#a)") &&
+    matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   if (lensSupported) {
     let seq = 0;

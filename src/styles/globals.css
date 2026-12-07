@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: "Pretendard Variable";
-  src: url("/fonts/PretendardVariable.ttf") format("truetype-variations");
+  src: url("/fonts/pretendard-subset.woff2") format("woff2-variations"), url("/fonts/pretendard-subset.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -96,7 +96,7 @@ body {
   opacity: 0;
   transform: translate3d(0, 28px, 0) scale(.985);
   transition: opacity .7s ease, transform .9s cubic-bezier(.22, 1, .36, 1);
-  transition-delay: calc(var(--i, 0) * 90ms);
+  transition-delay: min(calc(var(--i, 0) * 90ms), 450ms);
 }
 .snap[data-inview="true"] .reveal { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {

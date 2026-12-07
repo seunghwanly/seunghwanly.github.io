@@ -6,7 +6,9 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "predev": "node scripts/subset-font.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/subset-font.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
@@ -18,6 +20,7 @@
     "@types/node": "22.19.19",
     "eslint": "9.39.4",
     "eslint-plugin-astro": "^1.7.0",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.3",
     "typescript": "5.9.3",
     "typescript-eslint": "^8.74.0"
