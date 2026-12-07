@@ -108,8 +108,8 @@ export const career: CareerCopy = {
               problem: "에이전트가 같은 변환 코드와 같은 실수를 PR마다 반복했어요. 사람 리뷰에 남긴 규칙은 에이전트에게 전해지지 않았어요.",
               work: "디렉터리별 AGENTS.md에 컨벤션을 두고, 문서가 코드와 어긋나거나 계층 경계를 넘는 의존이 생기면 CI가 막게 했어요.",
               metrics: [
-                { value: "85.2%", label: "dev 커밋 중 AI 공동 작성", basis: "git · 1,814 / 2,130, 2026-04~12" },
-                { value: "약 1%", label: "그중 되돌린 커밋", basis: "git · 14건" },
+                { value: "87.0%", label: "dev 커밋 중 AI 공동 작성", basis: "git · 1,854 / 2,130, 2026-04~12" },
+                { value: "약 1%", label: "그중 되돌린 커밋", basis: "git · 15건" },
               ],
             },
           ],
@@ -349,9 +349,9 @@ export const projects: ProjectsCopy = {
       summary:
         "규칙은 에이전트가 읽는 파일에 두고, 그 파일이 코드와 맞는지는 CI가 검사하게 했어요.",
       headline: {
-        value: "85.2%",
+        value: "87.0%",
         label: "dev 커밋 중 AI 공동 작성",
-        basis: "git · 1,814 / 2,130, 2026-04~12, merge 제외",
+        basis: "git · 1,854 / 2,130, 2026-04~12, merge 제외",
       },
       stack: ["AGENTS.md", "Claude Code", "GitHub Actions", "n8n", "Playwright"],
       myRole: "에이전트가 읽는 컨벤션 파일 구조와 CI 검사를 만들고, 팀원이 같은 컨벤션으로 AI와 작업하도록 온보딩 문서를 썼어요.",
@@ -366,8 +366,8 @@ export const projects: ProjectsCopy = {
         "AGENTS.md 한글화와 Good/Bad 예시, 신규 프론트엔드 온보딩 문서",
       ],
       results: [
-        { value: "85.2%", label: "dev 커밋 중 AI 공동 작성", basis: "git · 1,814 / 2,130, 2026-04~12" },
-        { value: "약 1%", label: "AI 공동 작성 커밋 중 되돌린 것", basis: "git · 14건" },
+        { value: "87.0%", label: "dev 커밋 중 AI 공동 작성", basis: "git · 1,854 / 2,130, 2026-04~12" },
+        { value: "약 1%", label: "AI 공동 작성 커밋 중 되돌린 것", basis: "git · 15건" },
         { value: "24개", label: "AGENTS.md (루트 1 · 영역 3 · workspace 20)", basis: "git · 2026-10-24" },
       ],
       note: "커밋 트레일러는 AI가 참여했다는 뜻이지 혼자 썼다는 뜻이 아니에요. 하니스 이전과 비교할 기준이 없어서 'AGENTS.md 덕분에'라는 인과는 주장하지 않아요. 에이전트 수정을 검증하는 방법은 아직 찾는 중이에요.",
