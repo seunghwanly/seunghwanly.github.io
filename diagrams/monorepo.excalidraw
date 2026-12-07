@@ -22,12 +22,12 @@
       "frameId": null,
       "index": "a0",
       "roundness": null,
-      "seed": 1541087940,
+      "seed": 1537965657,
       "version": 2,
-      "versionNonce": 109059964,
+      "versionNonce": 2037418167,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false,
       "text": "이전 · 웹 스택 셋",
@@ -61,17 +61,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 1022385020,
+      "seed": 630517687,
       "version": 2,
-      "versionNonce": 951100996,
+      "versionNonce": 2051195449,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "atGbc858mQh2vwl7VFzZk"
+          "id": "wtIXxT7P2Uvj-tedEYvf1"
         }
       ],
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false
     },
@@ -96,17 +96,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 225585732,
+      "seed": 1581009721,
       "version": 2,
-      "versionNonce": 1690750972,
+      "versionNonce": 1374443991,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "_-ymuWhdGla4FcpJMAAF2"
+          "id": "7XKkErfCI0rQeDhYxfpYU"
         }
       ],
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false
     },
@@ -131,17 +131,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 1506774012,
+      "seed": 1793843415,
       "version": 2,
-      "versionNonce": 1271610820,
+      "versionNonce": 1426068249,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "153y9ZkZbsozddVSQPwX0"
+          "id": "J8qoMX1Zuyj7UCgkxtTkn"
         }
       ],
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false
     },
@@ -166,17 +166,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 364659140,
+      "seed": 1927314457,
       "version": 2,
-      "versionNonce": 400781436,
+      "versionNonce": 152110839,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "mYLt8nsCSlHff7bfP-MZa"
+          "id": "VXrGA_6R8n9doSnsFkQyk"
         }
       ],
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false
     },
@@ -199,17 +199,17 @@
       "frameId": null,
       "index": "a5",
       "roundness": null,
-      "seed": 1685367932,
+      "seed": 109555191,
       "version": 2,
-      "versionNonce": 1587995972,
+      "versionNonce": 295716857,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "kyST7YOI6NgNqO_Rc6IoC"
+          "id": "7m0Da9FY79-Q7wXa_sCAG"
         }
       ],
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false,
       "points": [
@@ -248,12 +248,12 @@
       "frameId": null,
       "index": "a6",
       "roundness": null,
-      "seed": 1272408388,
+      "seed": 1233883385,
       "version": 2,
-      "versionNonce": 1872232700,
+      "versionNonce": 224595991,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false,
       "points": [
@@ -292,12 +292,12 @@
       "frameId": null,
       "index": "a7",
       "roundness": null,
-      "seed": 245480700,
+      "seed": 325900055,
       "version": 2,
-      "versionNonce": 1990302916,
+      "versionNonce": 975626457,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false,
       "text": "지금 · 한 저장소",
@@ -331,17 +331,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 1931583684,
+      "seed": 1203833305,
       "version": 2,
-      "versionNonce": 1936097660,
+      "versionNonce": 148305207,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "Z0I4WdyxXd2-0jl6ovqU5"
+          "id": "clpxNBYARaanL3ToUZybJ"
         }
       ],
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false
     },
@@ -366,17 +366,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 30981500,
+      "seed": 1477434423,
       "version": 2,
-      "versionNonce": 1029268548,
+      "versionNonce": 1277648313,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "19mT_y6pFrk0a8PDlJ-al"
+          "id": "BzaXyGnqn51ugMKxtpJqi"
         }
       ],
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false
     },
@@ -401,17 +401,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 859367492,
+      "seed": 1452566201,
       "version": 2,
-      "versionNonce": 1787884028,
+      "versionNonce": 1926313559,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "KZJxuPlS9nr0HhQl9rFnW"
+          "id": "F-Sgq4paeOSzJ9S8FVsG2"
         }
       ],
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false
     },
@@ -434,12 +434,12 @@
       "frameId": null,
       "index": "aB",
       "roundness": null,
-      "seed": 1734061564,
+      "seed": 1481981271,
       "version": 2,
-      "versionNonce": 2024553412,
+      "versionNonce": 1187331737,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false,
       "points": [
@@ -478,12 +478,12 @@
       "frameId": null,
       "index": "aC",
       "roundness": null,
-      "seed": 268124100,
+      "seed": 1890133913,
       "version": 2,
-      "versionNonce": 1679381116,
+      "versionNonce": 1646678903,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false,
       "points": [
@@ -524,17 +524,17 @@
       "roundness": {
         "type": 3
       },
-      "seed": 1881968252,
+      "seed": 663845495,
       "version": 2,
-      "versionNonce": 45622084,
+      "versionNonce": 2025063289,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "43dnWHIFcEYFWQ6iYlVz8"
+          "id": "Ehvrlp5r74KWDSO63swLH"
         }
       ],
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false
     },
@@ -557,12 +557,12 @@
       "frameId": null,
       "index": "aE",
       "roundness": null,
-      "seed": 1636214596,
+      "seed": 1882377337,
       "version": 2,
-      "versionNonce": 1052877564,
+      "versionNonce": 521850007,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false,
       "points": [
@@ -609,12 +609,12 @@
       "frameId": null,
       "index": "aF",
       "roundness": null,
-      "seed": 1561157372,
+      "seed": 2055803799,
       "version": 2,
-      "versionNonce": 1104878276,
+      "versionNonce": 238496857,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false,
       "text": "컴포넌트 하나를 고쳐도\n배포 → 버전 업 → 앱 반영",
@@ -646,12 +646,12 @@
       "frameId": null,
       "index": "aG",
       "roundness": null,
-      "seed": 1278811844,
+      "seed": 485807449,
       "version": 2,
-      "versionNonce": 822862716,
+      "versionNonce": 1969430967,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587063,
+      "updated": 1796681939977,
       "link": null,
       "locked": false,
       "text": "앱은 얇게 두고,\n같은 feature를 여러 앱이 공유",
@@ -665,7 +665,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "atGbc858mQh2vwl7VFzZk",
+      "id": "wtIXxT7P2Uvj-tedEYvf1",
       "type": "text",
       "x": 100.58340454101562,
       "y": 66.5,
@@ -683,12 +683,12 @@
       "frameId": null,
       "index": "aH",
       "roundness": null,
-      "seed": 548610628,
+      "seed": 1596078393,
       "version": 3,
-      "versionNonce": 1085617604,
+      "versionNonce": 1634353433,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587065,
+      "updated": 1796681939978,
       "link": null,
       "locked": false,
       "text": "Vue2 웹",
@@ -702,7 +702,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "_-ymuWhdGla4FcpJMAAF2",
+      "id": "7XKkErfCI0rQeDhYxfpYU",
       "type": "text",
       "x": 83.49609375,
       "y": 140.5,
@@ -720,12 +720,12 @@
       "frameId": null,
       "index": "aI",
       "roundness": null,
-      "seed": 102644164,
+      "seed": 2094574105,
       "version": 3,
-      "versionNonce": 951384188,
+      "versionNonce": 1915271415,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587065,
+      "updated": 1796681939978,
       "link": null,
       "locked": false,
       "text": "Flutter Web",
@@ -739,7 +739,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "153y9ZkZbsozddVSQPwX0",
+      "id": "J8qoMX1Zuyj7UCgkxtTkn",
       "type": "text",
       "x": 97.392578125,
       "y": 214.5,
@@ -757,12 +757,12 @@
       "frameId": null,
       "index": "aJ",
       "roundness": null,
-      "seed": 1295671620,
+      "seed": 5111545,
       "version": 3,
-      "versionNonce": 328326468,
+      "versionNonce": 747943417,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587065,
+      "updated": 1796681939978,
       "link": null,
       "locked": false,
       "text": "RN Web",
@@ -776,7 +776,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "mYLt8nsCSlHff7bfP-MZa",
+      "id": "VXrGA_6R8n9doSnsFkQyk",
       "type": "text",
       "x": 51.593414306640625,
       "y": 420.5,
@@ -794,12 +794,12 @@
       "frameId": null,
       "index": "aK",
       "roundness": null,
-      "seed": 1030068420,
+      "seed": 403027929,
       "version": 3,
-      "versionNonce": 217614588,
+      "versionNonce": 481591831,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587065,
+      "updated": 1796681939978,
       "link": null,
       "locked": false,
       "text": "디자인 시스템 저장소",
@@ -813,7 +813,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "kyST7YOI6NgNqO_Rc6IoC",
+      "id": "7m0Da9FY79-Q7wXa_sCAG",
       "type": "text",
       "x": 73.72422790527344,
       "y": 317.8,
@@ -831,12 +831,12 @@
       "frameId": null,
       "index": "aL",
       "roundness": null,
-      "seed": 37609540,
+      "seed": 1444107449,
       "version": 3,
-      "versionNonce": 1131254980,
+      "versionNonce": 408784601,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587065,
+      "updated": 1796681939978,
       "link": null,
       "locked": false,
       "text": "npm 배포 · 버전 업",
@@ -850,7 +850,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "Z0I4WdyxXd2-0jl6ovqU5",
+      "id": "clpxNBYARaanL3ToUZybJ",
       "type": "text",
       "x": 501.1150817871094,
       "y": 65,
@@ -868,12 +868,12 @@
       "frameId": null,
       "index": "aM",
       "roundness": null,
-      "seed": 597768132,
+      "seed": 1041913241,
       "version": 3,
-      "versionNonce": 594938236,
+      "versionNonce": 1361717047,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587065,
+      "updated": 1796681939978,
       "link": null,
       "locked": false,
       "text": "apps · 4\n배포 단위, 화면만",
@@ -887,7 +887,7 @@
       "lineHeight": 1.15
     },
     {
-      "id": "19mT_y6pFrk0a8PDlJ-al",
+      "id": "BzaXyGnqn51ugMKxtpJqi",
       "type": "text",
       "x": 503.8934020996094,
       "y": 191,
@@ -905,12 +905,12 @@
       "frameId": null,
       "index": "aN",
       "roundness": null,
-      "seed": 2108530500,
+      "seed": 323893881,
       "version": 3,
-      "versionNonce": 2112248900,
+      "versionNonce": 1264077753,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587065,
+      "updated": 1796681939978,
       "link": null,
       "locked": false,
       "text": "features · 26\n서버 리소스 단위",
@@ -924,11 +924,11 @@
       "lineHeight": 1.15
     },
     {
-      "id": "KZJxuPlS9nr0HhQl9rFnW",
+      "id": "F-Sgq4paeOSzJ9S8FVsG2",
       "type": "text",
-      "x": 464.16485595703125,
+      "x": 456.884033203125,
       "y": 317,
-      "width": 211.6702880859375,
+      "width": 226.23193359375,
       "height": 46,
       "angle": 0,
       "strokeColor": "#0ca678",
@@ -942,26 +942,26 @@
       "frameId": null,
       "index": "aO",
       "roundness": null,
-      "seed": 952178372,
+      "seed": 1718780761,
       "version": 3,
-      "versionNonce": 2138012156,
+      "versionNonce": 1844324439,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587065,
+      "updated": 1796681939978,
       "link": null,
       "locked": false,
-      "text": "packages · 9\n공통 · @ppb/wds facade",
+      "text": "packages · 9\n공통 · 디자인 시스템 facade",
       "fontSize": 20,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "pk",
-      "originalText": "packages · 9\n공통 · @ppb/wds facade",
+      "originalText": "packages · 9\n공통 · 디자인 시스템 facade",
       "autoResize": true,
       "lineHeight": 1.15
     },
     {
-      "id": "43dnWHIFcEYFWQ6iYlVz8",
+      "id": "Ehvrlp5r74KWDSO63swLH",
       "type": "text",
       "x": 460.68536376953125,
       "y": 441.65,
@@ -979,12 +979,12 @@
       "frameId": null,
       "index": "aP",
       "roundness": null,
-      "seed": 1098489412,
+      "seed": 1675276345,
       "version": 3,
-      "versionNonce": 215626692,
+      "versionNonce": 1302883481,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796568587065,
+      "updated": 1796681939978,
       "link": null,
       "locked": false,
       "text": "서버 하나 · 리소스별 endpoint",
