@@ -62,3 +62,4 @@ Tailwind CSS v4는 preflight(리셋)만 씁니다. 스타일은 `src/styles/`의
 - `npm run check`: Astro·TypeScript 타입 검사
 - `npm run lint`: ESLint (한글 문구 규칙 포함)
 - `npm run deploy`: GitHub Pages 배포
+- `npm run font:emphasis`: 이름·직함용 Black Han Sans 서브셋을 다시 만듦 (`site.name`·`site.role`을 바꾼 뒤)

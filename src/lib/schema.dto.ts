@@ -41,7 +41,7 @@ export type SiteCopy = {
 export type LinkCopy = {
   label: string;
   href: string;
-  icon: "github" | "mail";
+  icon: "github" | "medium" | "mail";
 };
 
 export type IdentityCopy = {

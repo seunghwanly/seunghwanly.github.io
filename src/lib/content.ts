@@ -13,6 +13,7 @@ import type { CareerCopy, IdentityCopy, ProjectsCopy, SiteCopy } from "./schema.
  * ================================================================== */
 
 export const site: SiteCopy = {
+  // name·role 글자를 바꾸면 `npm run font:emphasis`로 제목 폰트 서브셋을 다시 만드세요.
   name: "이승환",
   role: "Frontend Engineer",
   email: "seunghwanly@gmail.com",
@@ -23,7 +24,7 @@ export const site: SiteCopy = {
     defaultTitle: "이승환 — Frontend Engineer",
     titleTemplate: "%s · 이승환",
     description:
-      "모바일(Flutter)에서 시작해 웹·인프라·관측성까지 넓혀 온 Frontend Engineer 이승환의 포트폴리오입니다.",
+      "모바일(Flutter)에서 시작해 웹·인프라·모니터링까지 넓혀 온 Frontend Engineer 이승환의 포트폴리오입니다.",
     applicationName: "Seunghwan Lee Portfolio",
     keywords: [
       "Frontend Engineer",
@@ -51,19 +52,18 @@ export const site: SiteCopy = {
 export const identity: IdentityCopy = {
   navLabel: "소개",
   intro: [
-    "모바일(Flutter)에서 시작해 웹·인프라·관측성까지 넓혀 왔어요.",
+    "모바일(Flutter)에서 시작해 웹·인프라·모니터링까지 넓혀 왔어요.",
     "앱 심사에 묶이지 않는 웹 배포로 작은 변경을 자주 내보내는 구조를 만들어요.",
   ],
   principlesLabel: "일하는 원칙",
   principles: [
-    "추측 대신 계측",
-    "점진 전환",
-    "플랫폼 문제는 플랫폼에서 푼다",
-    "방어 가능한 숫자만",
+    "작은 단위 배포",
+    "점진적 전환",
+    "지표 기반 결정",
   ],
   links: [
     { label: "GitHub", href: "https://github.com/seunghwanly", icon: "github" },
-    { label: "이메일", href: "mailto:seunghwanly@gmail.com", icon: "mail" },
+    { label: "Medium", href: "https://medium.com/@seunghwanly", icon: "medium" },
   ],
   scrollHint: "아래로 넘겨 보세요",
 };
