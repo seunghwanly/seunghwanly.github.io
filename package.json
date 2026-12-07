@@ -10,9 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "og": "node scripts/render-og.mjs",
     "lint": "eslint .",
-    "deploy": "node scripts/deploy-pages.mjs",
-    "og": "node scripts/render-og.mjs"
+    "deploy": "node scripts/deploy-pages.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
