@@ -45,6 +45,9 @@ const titleId = `${id}-title`;
     const prevOverflow = root.style.overflow;
     root.style.overflow = "hidden";
     drawer.hidden = false;
+    // Lazy images in the drawer's own scroller only start loading once scrolled
+    // into view, so a slow phone showed an empty box. Fetch them as it opens.
+    for (const img of drawer.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) img.loading = "eager";
     const raf = requestAnimationFrame(() => drawer.querySelector<HTMLElement>(".og-dw-head [data-drawer-close]")?.focus());
 
     const onKey = (e: KeyboardEvent) => {
