@@ -26,7 +26,7 @@ const { nextId } = Astro.props;
       <div class="id-links reveal" style="--i: 4">
         {
           identity.links.map((link) => (
-            <Button external={link.icon === "github"} href={link.href} variant="glass">
+            <Button external={link.icon !== "mail"} href={link.href} variant="glass">
               {link.label}
             </Button>
           ))
