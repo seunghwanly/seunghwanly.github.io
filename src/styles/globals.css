@@ -98,8 +98,31 @@ body {
 @media (pointer: coarse) {
   .js .reveal:has(.og-lg, .og-btn-glass, .og-btn-accent, .og-chip-glass) { transform: none; transition: none; }
 }
+/* The first screen is in view on load, so it plays the same entrance as a CSS animation
+   instead of waiting for the script's IntersectionObserver. Its text then paints on the
+   first frames: waiting for the module script held back the largest paint by ~2 s on
+   throttled phones. */
+.js #identity .reveal { animation: reveal-in .9s cubic-bezier(.22, 1, .36, 1) both; animation-delay: min(calc(var(--i, 0) * 90ms), 450ms); }
+.js #identity .reveal:has(.og-lg, .og-btn-glass, .og-btn-accent, .og-chip-glass) { animation-name: reveal-slide; }
+@keyframes reveal-in {
+  from { opacity: 0; transform: translate3d(0, 28px, 0) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-slide {
+  from { transform: translate3d(0, 28px, 0) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (pointer: coarse) {
+  .js #identity .reveal:has(.og-lg, .og-btn-glass, .og-btn-accent, .og-chip-glass) { animation: none; opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { transform: none; transition: opacity .3s ease; transition-delay: 0s; }
+  .js #identity .reveal { animation: reveal-fade .3s ease both; }
+  .js #identity .reveal:has(.og-lg, .og-btn-glass, .og-btn-accent, .og-chip-glass) { animation: none; opacity: 1; }
 }
 
 /* ------------------------------------------------------------------ *
