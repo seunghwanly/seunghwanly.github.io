@@ -1,0 +1,40 @@
+---
+import Button from "@/components/og/Button.astro";
+import LiquidGlass from "@/components/og/LiquidGlass.astro";
+import { projects } from "@/lib/content";
+
+const SHAPES = [1, 2, 3] as const;
+---
+
+<section aria-labelledby="projects-title" class="snap" id="projects">
+  <div class="snap-inner">
+    <header class="section-head">
+      <h2 class="section-title reveal" id="projects-title">{projects.title}</h2>
+      <p class="section-lede reveal" style="--i: 1">{projects.lede}</p>
+    </header>
+    <ul class="project-row">
+      {
+        projects.items.map((p, i) => (
+          <li class="reveal" style={`--i: ${2 + i}`}>
+            <LiquidGlass as="article" class="project-card" padding="s" shape={SHAPES[i % 3]}>
+              <img alt="" class="og-illo" src={`/illustrations/${p.illustration}.svg`} />
+              <p class="role-tag">{p.roleTag}</p>
+              <h3>{p.title}</h3>
+              <p class="summary">{p.summary}</p>
+              <p class="headline">
+                <b>{p.headline.value}</b>
+                <span>{p.headline.label}</span>
+              </p>
+              <div class="action">
+                <Button aria-haspopup="dialog" data-drawer-open={`project-${p.id}`} size="sm" variant="glass">
+                  {projects.openLabel}
+                  <span class="sr-only"> {p.title}</span>
+                </Button>
+              </div>
+            </LiquidGlass>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

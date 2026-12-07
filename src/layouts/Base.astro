@@ -1,0 +1,65 @@
+---
+import { site } from "@/lib/content";
+import "@/styles/globals.css";
+
+interface Props {
+  /** Page title; the home page uses the default title as is. */
+  title?: string;
+}
+
+const { title } = Astro.props;
+const m = site.metadata;
+const pageTitle = title ? m.titleTemplate.replace("%s", title) : m.defaultTitle;
+const siteUrl = new URL("/", Astro.site).toString();
+const ogImage = new URL("/og.png", Astro.site).toString();
+/** Black Han Sans only sets the name and role, so ask Google for just those glyphs. */
+const emphasisText = [...new Set([...site.name, ...site.role])].join("");
+const emphasisFont = `https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap&text=${encodeURIComponent(emphasisText)}`;
+
+/** Runs before paint: picks the saved or system theme and turns on scroll reveals. */
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.dataset.theme=t;d.classList.add("js");}catch(e){}})();`;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport" />
+    <script is:inline set:html={themeScript} />
+    <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color" />
+    <meta content="#17191e" media="(prefers-color-scheme: dark)" name="theme-color" />
+    <meta content="light dark" name="color-scheme" />
+    <title>{pageTitle}</title>
+    <meta content={m.description} name="description" />
+    <meta content={m.applicationName} name="application-name" />
+    <meta content={site.name} name="author" />
+    <meta content={m.keywords.join(",")} name="keywords" />
+    <meta content={site.name} name="creator" />
+    <meta content="index, follow" name="robots" />
+    <meta content={m.shareTitle} property="og:title" />
+    <meta content={m.shareDescription} property="og:description" />
+    <meta content={siteUrl} property="og:url" />
+    <meta content="ko_KR" property="og:locale" />
+    <meta content={ogImage} property="og:image" />
+    <meta content="1200" property="og:image:width" />
+    <meta content="630" property="og:image:height" />
+    <meta content={m.ogImageAlt} property="og:image:alt" />
+    <meta content="website" property="og:type" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content={m.shareTitle} name="twitter:title" />
+    <meta content={m.shareDescription} name="twitter:description" />
+    <meta content={ogImage} name="twitter:image" />
+    <link href="/icon.png" rel="icon" sizes="96x96" type="image/png" />
+    <link href="/apple-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect" />
+    <!-- Pretendard split by unicode-range: a page downloads only the chunks its text uses. -->
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href={emphasisFont} rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{site.skipToContent}</a>
+    <slot />
+  </body>
+</html>
