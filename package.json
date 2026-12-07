@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "og": "node scripts/render-og.mjs",
     "lint": "eslint .",
     "deploy": "node scripts/deploy-pages.mjs",
     "font:emphasis": "node scripts/subset-emphasis-font.mjs"
