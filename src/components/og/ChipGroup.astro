@@ -1,0 +1,20 @@
+---
+interface Props {
+  items: string[];
+  variant?: "soft" | "accent" | "glass";
+  size?: "md" | "sm";
+  label?: string;
+}
+
+const { items, variant = "soft", size = "md", label } = Astro.props;
+---
+
+<ul aria-label={label} class="og-chips">
+  {
+    items.map((t) => (
+      <li>
+        <span class:list={["og-chip", variant !== "soft" && `og-chip-${variant}`, size === "sm" && "og-chip-sm"]}>{t}</span>
+      </li>
+    ))
+  }
+</ul>

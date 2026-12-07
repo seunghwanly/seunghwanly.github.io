@@ -1,0 +1,127 @@
+---
+/**
+ * Fixed page chrome: marks the section in view (for reveal animations and the
+ * dot navigation), shifts the backdrop glow with scroll progress, and toggles
+ * the light / dark theme.
+ */
+import Icon from "@/components/og/Icon.astro";
+
+type Section = { id: string; label: string };
+
+interface Props {
+  sections: Section[];
+  navLabel: string;
+  toLight: string;
+  toDark: string;
+}
+
+const { sections, navLabel, toLight, toDark } = Astro.props;
+---
+
+<div aria-hidden="true" class="page-backdrop"></div>
+<div class="chrome">
+  <!-- Shown by the script once the theme the head script applied is known. -->
+  <button
+    class="og-btn og-btn-glass og-btn-sm og-btn-icon"
+    data-theme-toggle
+    data-to-dark={toDark}
+    data-to-light={toLight}
+    hidden
+    type="button"
+  >
+    <Icon class="theme-icon-sun" name="sun" size={18} strokeWidth={2} />
+    <Icon class="theme-icon-moon" name="moon" size={18} strokeWidth={2} />
+  </button>
+</div>
+<nav aria-label={navLabel} class="section-dots">
+  <!-- Clear glass rail behind the dots, and a lens that slides to the current one. -->
+  <span aria-hidden="true" class="dots-rail"></span>
+  <span aria-hidden="true" class="dots-lens"></span>
+  <ol>
+    {
+      sections.map((s, i) => (
+        <li>
+          <a aria-current={i === 0 ? "true" : undefined} href={`#${s.id}`}>
+            <span>{s.label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  const root = document.documentElement;
+  const sections = [...document.querySelectorAll<HTMLElement>(".snap[id]")];
+  const dots = [...document.querySelectorAll<HTMLAnchorElement>(".section-dots a")];
+  const lens = document.querySelector<HTMLElement>(".dots-lens");
+  let lensAt = -1;
+
+  /** Slides the glass lens onto dot `index`; it stretches while it travels. */
+  const moveLens = (index: number) => {
+    const dot = dots[index];
+    if (!lens || !dot || index === lensAt) return;
+    const nav = lens.parentElement!;
+    const y = dot.getBoundingClientRect().top + dot.offsetHeight / 2 - nav.getBoundingClientRect().top;
+    lens.style.setProperty("--lens-y", `${y}px`);
+    if (lensAt >= 0) {
+      lens.classList.remove("is-moving");
+      void lens.offsetWidth; // restart the stretch animation
+      lens.classList.add("is-moving");
+    }
+    lensAt = index;
+  };
+  lens?.addEventListener("animationend", () => lens.classList.remove("is-moving"));
+
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) (e.target as HTMLElement).dataset.inview = "true";
+    },
+    // Any part of a section 12% above the bottom edge counts. A ratio threshold
+    // never fires for a section several screens tall, which left it blank on phones.
+    { rootMargin: "0px 0px -12% 0px", threshold: 0 },
+  );
+  const current = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const index = sections.indexOf(e.target as HTMLElement);
+        dots.forEach((a, i) => (i === index ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+        moveLens(index);
+        root.style.setProperty("--progress", String(index / Math.max(1, sections.length - 1)));
+      }
+    },
+    { rootMargin: "-45% 0px -45% 0px" },
+  );
+  for (const el of sections) {
+    reveal.observe(el);
+    current.observe(el);
+  }
+  // Place the lens before the first paint of the rail, without the slide.
+  moveLens(0);
+  requestAnimationFrame(() => lens?.classList.add("is-ready"));
+
+  const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  if (toggle) {
+    const sync = () => {
+      const dark = root.dataset.theme === "dark";
+      const label = dark ? toggle.dataset.toLight! : toggle.dataset.toDark!;
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+      toggle.querySelector<SVGElement>(".theme-icon-sun")!.style.display = dark ? "" : "none";
+      toggle.querySelector<SVGElement>(".theme-icon-moon")!.style.display = dark ? "none" : "";
+    };
+    toggle.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Private mode: the choice lasts for this page only.
+      }
+      sync();
+    });
+    sync();
+    toggle.hidden = false;
+  }
+</script>

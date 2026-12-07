@@ -2,7 +2,7 @@
 
 Flutter로 시작해 React 웹, 네이티브 연동, 배포와 운영으로 작업 범위를 넓혀
 왔습니다. 이 경험을 정리한 개인 포트폴리오이며
-[vinext](https://github.com/cloudflare/vinext)와 OpenAI Sites에서 실행합니다.
+[Astro](https://astro.build)로 만든 정적 사이트를 GitHub Pages에서 띄웁니다.
 
 ## Prerequisites
 
@@ -12,60 +12,53 @@ Flutter로 시작해 React 웹, 네이티브 연동, 배포와 운영으로 작�
 
 ```bash
 npm install
-npm run dev
-npm run build
+npm run dev      # http://localhost:4321
+npm run build    # → dist/
+npm run deploy   # dist/ 를 gh-pages 브랜치에 올림 (--dry-run 으로 미리 보기)
 ```
-
-This project does not use `wrangler.jsonc`.
 
 ## Project Structure
 
-- `app/`: 페이지와 전역 스타일. 지금은 홈(`/`) 한 화면뿐입니다
-- `components/career-timeline.tsx`: "Flutter에서 웹으로" 스크롤 타임라인
-- `components/keyword-graph.tsx`: 휘저으면 흩어지는 키워드 그래프 (물리·마우스·이름표)
-- `components/planet-scene.ts`: three.js 장면 — 행성, 고리·위성, 별, 링크를 따라 흐르는 은하수 먼지
-- `components/planet.ts`: 키워드별로 고정된 행성 무늬·색·장식 생성
-- `components/starfield.tsx`: 사이트 전체의 별 배경
-- `lib/keyword-graph.ts`: Obsidian 지식그래프에서 생성한 키워드·연결 (직접 편집 금지)
-- `lib/content.ts`: **화면에 보이는 모든 문구** — 여기만 고치면 된다
-- `lib/schema.dto.ts`: `content.ts`의 타입 정의
-- `public/`: Pretendard, Open Graph 이미지
-- `.openai/hosting.json`: Sites 프로젝트 연결 설정
+- `src/pages/`: `index.astro`(홈 한 화면), `404.astro`
+- `src/layouts/Base.astro`: `<head>` 메타데이터·OG·테마 초기화 스크립트
+- `src/components/sections/`: 소개 · 경력과 활동 · 프로젝트, 프로젝트 상세 drawer
+- `src/components/PageChrome.astro`: 섹션 dot 내비, 스크롤 reveal, 테마 토글
+- `src/components/og/`: Orbit Glass 디자인 시스템 컴포넌트 (Button, ChipGroup, Icon, LiquidGlass, GlassSheet, Drawer)
+- `src/lib/content.ts`: **화면에 보이는 모든 문구** — 여기만 고치면 된다
+- `src/lib/schema.dto.ts`: `content.ts`의 타입 정의
+- `src/styles/`: 전역 스타일과 Orbit Glass 토큰·컴포넌트 CSS
+- `public/`: 일러스트, 아이콘, Open Graph 이미지, 프로젝트 다이어그램 SVG
+- `diagrams/`: 프로젝트 다이어그램 원본(Excalidraw)
+- `scripts/deploy-pages.mjs`: `dist/`를 `gh-pages` 브랜치로 배포
+
+React 없이 동작합니다. 인터랙션(테마 토글, 섹션 표시, 유리 표면 그리기, drawer)은
+각 `.astro` 컴포넌트의 `<script>`에 바닐라 TS로 있고, 빌드하면 HTML에 인라인됩니다.
 
 ## Content
 
-문구는 `lib/content.ts` **한 곳**에만 있습니다.
+문구는 `src/lib/content.ts` **한 곳**에만 있습니다.
 
 | 무엇을 고치고 싶을 때 | 볼 export |
 | --- | --- |
-| 메타데이터 | `site` |
-| 키워드 그래프 제목·범례 | `hero` |
-| 타임라인 | `timeline` |
+| 메타데이터, 이름, 테마 토글 라벨 | `site` |
+| 소개 섹션 | `identity` |
+| 경력과 활동 | `career` |
+| 프로젝트 카드와 상세 | `projects` |
 
-`app/`이나 `components/`에는 한글 문자열을 두지 않는 것이 규칙입니다.
-
-## Keyword Graph
-
-키워드는 볼트 `지식그래프/`의 원칙·영역·회사·서비스·기술 노트이고, 같은 경험(경험 노트와 그 흐름 노트)에
-함께 나온 두 키워드를 잇습니다. 볼트를 고친 뒤 다시 생성하세요.
-
-```bash
-node scripts/build-keyword-graph.mjs   # → lib/keyword-graph.ts
-```
+`src/pages`, `src/layouts`, `src/components`에는 한글 문자열을 두지 않는 것이
+규칙이며, `npm run lint`가 검사합니다.
 
 ## Styling
 
-Tailwind CSS v4를 사용합니다. 스타일은 JSX의 `className`에 직접 씁니다.
-`app/globals.css`에는 색·타이포 토큰과 `.site-shell`, `.card`, `.tone-block`
-같은 표면 클래스만 둡니다.
+Tailwind CSS v4는 preflight(리셋)만 씁니다. 스타일은 `src/styles/`의 클래스로
+작성합니다. `og-tokens.css`가 색·간격 토큰, `og-components.css`가 디자인 시스템
+컴포넌트, `globals.css`가 페이지 레이아웃입니다.
 
 ## Useful Commands
 
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm run build:pages`: build the static export for GitHub Pages
-- `npm run lint`: check TypeScript and React source
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
+- `npm run dev`: 로컬 개발 서버
+- `npm run build`: 정적 빌드 (`dist/`)
+- `npm run preview`: 빌드 결과 미리 보기
+- `npm run check`: Astro·TypeScript 타입 검사
+- `npm run lint`: ESLint (한글 문구 규칙 포함)
+- `npm run deploy`: GitHub Pages 배포

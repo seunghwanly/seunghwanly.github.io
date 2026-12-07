@@ -1,0 +1,96 @@
+---
+/**
+ * Orbit Glass `LiquidGlass`. The content renders as static HTML; a small
+ * script measures each surface and draws the glass layers behind it,
+ * redrawing when the size changes.
+ *
+ * - shape 1–3 (default 1): fluid droplet card sized to its content.
+ * - "trefoil" | "pebble": decorative blob. It fills its container's width at
+ *   the shape's own proportions, text sits in the shape's safe area, and the
+ *   blob grows taller (redrawn, not scaled) when the text needs more room.
+ *   `flip` mirrors it left to right.
+ */
+import type { HTMLTag } from "astro/types";
+import { BLOB_PAD, BLOBS, blobContent, type Shape } from "./liquid-glass";
+
+interface Props {
+  shape?: Shape;
+  /** Blob shapes only: mirror the shape left to right. */
+  flip?: boolean;
+  padding?: "s" | "m" | "l";
+  as?: HTMLTag;
+  class?: string;
+  style?: string;
+}
+
+const { shape = 1, flip = false, padding = "m", as: Tag = "div", class: className, style } = Astro.props;
+const blob = typeof shape === "string" ? BLOBS[shape] : null;
+const content = typeof shape === "string" ? blobContent(shape, flip) : null;
+// Padding percentages resolve against the width, so vertical fractions of the
+// canvas height are converted with the shape's aspect ratio.
+// This is the no-script layout; the script refines the vertical padding.
+const blobStyle =
+  blob && content
+    ? (() => {
+        const [l, t, w, b] = content;
+        const ar = blob.h / blob.w;
+        const pad = (n: number) => `calc(${(n * 100).toFixed(2)}% + ${BLOB_PAD}px)`;
+        return `aspect-ratio:${blob.w}/${blob.h};padding:${pad(t * ar)} ${pad(1 - l - w)} ${pad(b * ar)} ${pad(l)};`;
+      })()
+    : "";
+---
+
+<Tag
+  class:list={["og-lg", blob ? "og-lg-blob" : `og-pad-${padding}`, className]}
+  data-flip={flip ? "" : undefined}
+  data-shape={shape}
+  style={blobStyle + (style ?? "") || undefined}
+>
+  <div class="og-lg-layers"></div>
+  <div class="og-lg-flow"><slot /></div>
+</Tag>
+
+<script>
+  import { BLOB_PAD, BLOBS, glassLayers, type Shape } from "./liquid-glass";
+
+  let seq = 0;
+  for (const el of document.querySelectorAll<HTMLElement>(".og-lg")) {
+    const layers = el.querySelector<HTMLElement>(":scope > .og-lg-layers");
+    const flow = el.querySelector<HTMLElement>(":scope > .og-lg-flow");
+    if (!layers || !flow) continue;
+    const id = `oglg${seq++}`;
+    const raw = el.dataset.shape ?? "1";
+    const shape = (/^\d$/.test(raw) ? Number(raw) : raw) as Shape;
+    const blob = typeof shape === "string" ? BLOBS[shape] : null;
+    const flip = el.hasAttribute("data-flip");
+    let last = "";
+    const draw = () => {
+      const w = el.offsetWidth;
+      let h = el.offsetHeight;
+      if (blob) {
+        // Text keeps to the safe area as fractions of the real height, so a
+        // blob stretched by long text keeps its margins in proportion.
+        const [, top, , bottom] = blob.content;
+        h = Math.max(Math.round((w * blob.h) / blob.w), Math.ceil((flow.offsetHeight + 2 * BLOB_PAD) / (1 - top - bottom)));
+        el.style.aspectRatio = "auto";
+        el.style.height = `${h}px`;
+        el.style.paddingTop = `${Math.round(top * h) + BLOB_PAD}px`;
+        el.style.paddingBottom = "0";
+      }
+      const key = `${w}x${h}`;
+      if (!w || !h || key === last) return;
+      last = key;
+      layers.innerHTML = glassLayers(id, w, h, shape, flip);
+    };
+    draw();
+    const ro = new ResizeObserver(draw);
+    ro.observe(el);
+    if (blob) ro.observe(flow);
+  }
+</script>
+
+<style is:global>
+  /* The wrapper only groups the drawn layers; they position against .og-lg. */
+  .og-lg-layers { display: contents; }
+  .og-lg-blob { display: block; box-sizing: border-box; width: 100%; }
+</style>

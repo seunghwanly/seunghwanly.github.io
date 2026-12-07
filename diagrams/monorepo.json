@@ -1,0 +1,19 @@
+[
+{"type":"text","id":"t0","x":10,"y":6,"text":"이전 · 웹 스택 셋","fontSize":20,"strokeColor":"#757575"},
+{"type":"rectangle","id":"v","x":10,"y":50,"width":250,"height":56,"roundness":{"type":3},"backgroundColor":"#f1f3f5","fillStyle":"solid","strokeColor":"#868e96","label":{"text":"Vue2 웹","fontSize":20}},
+{"type":"rectangle","id":"f","x":10,"y":124,"width":250,"height":56,"roundness":{"type":3},"backgroundColor":"#f1f3f5","fillStyle":"solid","strokeColor":"#868e96","label":{"text":"Flutter Web","fontSize":20}},
+{"type":"rectangle","id":"r","x":10,"y":198,"width":250,"height":56,"roundness":{"type":3},"backgroundColor":"#f1f3f5","fillStyle":"solid","strokeColor":"#868e96","label":{"text":"RN Web","fontSize":20}},
+{"type":"rectangle","id":"ds","x":10,"y":400,"width":250,"height":64,"roundness":{"type":3},"backgroundColor":"#fff3bf","fillStyle":"solid","strokeColor":"#e8590c","label":{"text":"디자인 시스템 저장소","fontSize":20}},
+{"type":"arrow","id":"a0","x":135,"y":396,"width":0,"height":-138,"points":[[0,0],[0,-138]],"strokeColor":"#e8590c","strokeStyle":"dashed","endArrowhead":"arrow","label":{"text":"npm 배포 · 버전 업","fontSize":16}},
+{"type":"arrow","id":"mv","x":285,"y":252,"width":90,"height":0,"points":[[0,0],[90,0]],"strokeColor":"#1b64da","strokeWidth":3,"endArrowhead":"triangle"},
+{"type":"text","id":"t1","x":400,"y":6,"text":"지금 · 한 저장소","fontSize":20,"strokeColor":"#1b64da"},
+{"type":"rectangle","id":"ap","x":400,"y":50,"width":340,"height":76,"roundness":{"type":3},"backgroundColor":"#d0e2ff","fillStyle":"solid","strokeColor":"#1b64da","label":{"text":"apps · 4\n배포 단위, 화면만","fontSize":20}},
+{"type":"rectangle","id":"fe","x":400,"y":176,"width":340,"height":76,"roundness":{"type":3},"backgroundColor":"#e5dbff","fillStyle":"solid","strokeColor":"#7048e8","label":{"text":"features · 26\n서버 리소스 단위","fontSize":20}},
+{"type":"rectangle","id":"pk","x":400,"y":302,"width":340,"height":76,"roundness":{"type":3},"backgroundColor":"#c3fae8","fillStyle":"solid","strokeColor":"#0ca678","label":{"text":"packages · 9\n공통 · @ppb/wds facade","fontSize":20}},
+{"type":"arrow","id":"a1","x":570,"y":130,"width":0,"height":42,"points":[[0,0],[0,42]],"endArrowhead":"arrow"},
+{"type":"arrow","id":"a2","x":570,"y":256,"width":0,"height":42,"points":[[0,0],[0,42]],"endArrowhead":"arrow"},
+{"type":"rectangle","id":"sv","x":400,"y":424,"width":340,"height":56,"roundness":{"type":3},"backgroundColor":"#f1f3f5","fillStyle":"solid","strokeColor":"#495057","label":{"text":"서버 하나 · 리소스별 endpoint","fontSize":18}},
+{"type":"arrow","id":"a3","x":744,"y":214,"width":36,"height":238,"points":[[0,0],[36,0],[36,238],[0,238]],"strokeColor":"#7048e8","strokeStyle":"dashed","endArrowhead":"arrow","roundness":null},
+{"type":"text","id":"n1","x":10,"y":500,"text":"컴포넌트 하나를 고쳐도\n배포 → 버전 업 → 앱 반영","fontSize":16,"strokeColor":"#757575"},
+{"type":"text","id":"n2","x":400,"y":500,"text":"앱은 얇게 두고,\n같은 feature를 여러 앱이 공유","fontSize":16,"strokeColor":"#1b64da"}
+]
