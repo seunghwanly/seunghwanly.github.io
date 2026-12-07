@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",
-    "deploy": "node scripts/deploy-pages.mjs"
+    "deploy": "node scripts/deploy-pages.mjs",
+    "og": "node scripts/render-og.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
