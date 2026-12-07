@@ -1,0 +1,27 @@
+---
+import PageChrome from "@/components/PageChrome.astro";
+import Career from "@/components/sections/Career.astro";
+import CareerDrawers from "@/components/sections/CareerDrawers.astro";
+import Identity from "@/components/sections/Identity.astro";
+import ProjectDrawers from "@/components/sections/ProjectDrawers.astro";
+import Projects from "@/components/sections/Projects.astro";
+import Base from "@/layouts/Base.astro";
+import { career, identity, projects, site } from "@/lib/content";
+
+const sections = [
+  { id: "identity", label: identity.navLabel },
+  { id: "career", label: career.navLabel },
+  { id: "projects", label: projects.navLabel },
+];
+---
+
+<Base>
+  <PageChrome navLabel={site.sectionNavLabel} sections={sections} toDark={site.themeToggle.toDark} toLight={site.themeToggle.toLight} />
+  <main id="main-content">
+    <Identity nextId="career" />
+    <Career />
+    <Projects />
+  </main>
+  <CareerDrawers />
+  <ProjectDrawers />
+</Base>

@@ -1,0 +1,70 @@
+---
+/**
+ * One hidden detail drawer per project, opened by the cards in Projects.astro.
+ * Rendered at the end of <body> so no section transform traps the fixed panel.
+ */
+import ChipGroup from "@/components/og/ChipGroup.astro";
+import Drawer from "@/components/og/Drawer.astro";
+import { projects } from "@/lib/content";
+---
+
+{
+  projects.items.map((p) => (
+    <Drawer closeLabel={projects.closeLabel} id={`project-${p.id}`}>
+      <Fragment slot="eyebrow">{p.roleTag}</Fragment>
+      <Fragment slot="title">{p.title}</Fragment>
+      <p class="dw-meta">
+        {p.org} · {p.period}
+      </p>
+      <div class="dw-layout">
+        <div class="dw-main">
+          <div class="dw-block">
+            <h3>{projects.headings.myRole}</h3>
+            <p>{p.myRole}</p>
+          </div>
+          <div class="dw-block">
+            <h3>{projects.headings.problem}</h3>
+            <p>{p.problem}</p>
+          </div>
+          <div class="dw-block">
+            <h3>{projects.headings.decision}</h3>
+            <p>{p.decision}</p>
+            {p.diagram ? (
+              <figure class="dw-figure">
+                <a class="dw-figure-scroll" href={`/diagrams/${p.id}.svg`} rel="noopener" target="_blank">
+                  <img alt={p.diagram.alt} decoding="async" loading="lazy" src={`/diagrams/${p.id}.svg`} />
+                </a>
+                <figcaption>{p.diagram.caption}</figcaption>
+              </figure>
+            ) : null}
+          </div>
+          <div class="dw-block">
+            <h3>{projects.headings.work}</h3>
+            <ul class="dot-list">
+              {p.work.map((w) => <li>{w}</li>)}
+            </ul>
+          </div>
+        </div>
+        <aside class="dw-aside">
+          <div class="dw-block">
+            <h3>{projects.headings.results}</h3>
+            <ul class="dw-results">
+              {p.results.map((r) => (
+                <li>
+                  <b>{r.value}</b>
+                  <span class="label">{r.label}</span>
+                  <span class="basis">{r.basis}</span>
+                </li>
+              ))}
+            </ul>
+            {p.note ? <p class="dw-note">{p.note}</p> : null}
+          </div>
+          <div class="dw-block">
+            <h3>{projects.headings.stack}</h3>
+            <ChipGroup items={p.stack} label={projects.headings.stack} size="sm" variant="accent" />
+          </div>
+        </aside>
+      </div>
+    </Drawer>
+  ))
+}

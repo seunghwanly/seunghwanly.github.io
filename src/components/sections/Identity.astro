@@ -1,0 +1,46 @@
+---
+import Button from "@/components/og/Button.astro";
+import ChipGroup from "@/components/og/ChipGroup.astro";
+import Icon from "@/components/og/Icon.astro";
+import { identity, site } from "@/lib/content";
+
+interface Props {
+  nextId: string;
+}
+
+const { nextId } = Astro.props;
+---
+
+<section aria-labelledby="identity-name" class="snap" id="identity">
+  <div class="snap-inner id-grid">
+    <div>
+      <h1 class="id-name reveal" id="identity-name" style="--i: 0">{site.name}</h1>
+      <p class="id-role reveal" style="--i: 1">{site.role}</p>
+      <p class="id-intro reveal" style="--i: 2">
+        {identity.intro.map((line) => <span>{line}</span>)}
+      </p>
+      <div class="id-principles reveal" style="--i: 3">
+        <p class="id-principles-label">{identity.principlesLabel}</p>
+        <ChipGroup items={identity.principles} label={identity.principlesLabel} variant="glass" />
+      </div>
+      <div class="id-links reveal" style="--i: 4">
+        {
+          identity.links.map((link) => (
+            <Button external={link.icon === "github"} href={link.href} variant="glass">
+              {link.label}
+            </Button>
+          ))
+        }
+      </div>
+    </div>
+    <div aria-hidden="true" class="id-art reveal" style="--i: 2">
+      <img alt="" src="/illustrations/layers.svg" />
+      <img alt="" src="/illustrations/smartphone.svg" />
+      <img alt="" src="/illustrations/terminal.svg" />
+    </div>
+  </div>
+  <a class="scroll-hint" href={`#${nextId}`}>
+    {identity.scrollHint}
+    <Icon name="arrow-right" size={16} />
+  </a>
+</section>

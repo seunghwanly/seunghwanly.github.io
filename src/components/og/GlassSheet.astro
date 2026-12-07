@@ -1,0 +1,115 @@
+---
+/**
+ * Orbit Glass `GlassSheet`: a large sheet of clear glass in the spirit of
+ * Apple's Liquid Glass. Mostly transparent; what sits behind is blurred just
+ * enough to read over, and bent near the edges as if seen through a thick
+ * lens. A thin specular rim catches light from the top left.
+ *
+ * The lens is an SVG displacement filter used in `backdrop-filter`, which only
+ * Chromium renders. Other browsers get the same sheet without the bending.
+ */
+import type { HTMLTag } from "astro/types";
+
+interface Props {
+  as?: HTMLTag;
+  class?: string;
+}
+
+const { as: Tag = "div", class: className } = Astro.props;
+---
+
+<Tag class:list={["og-sheet", className]}>
+  <div class="og-sheet-content"><slot /></div>
+</Tag>
+
+<script>
+  const BAND = 30; // px from the edge where the glass bends what is behind it
+  const RADIUS = 44;
+  const SCALE = 0.5; // the map is drawn at half size and stretched
+  const SVG = "http://www.w3.org/2000/svg";
+
+  /** Displacement map: R/G = how far to sample inward, strongest at the rim. */
+  function lensMap(w: number, h: number) {
+    const cw = Math.max(2, Math.round(w * SCALE)), ch = Math.max(2, Math.round(h * SCALE));
+    const canvas = document.createElement("canvas");
+    canvas.width = cw;
+    canvas.height = ch;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    const img = ctx.createImageData(cw, ch);
+    const r = RADIUS * SCALE, band = BAND * SCALE;
+    for (let py = 0; py < ch; py++) {
+      for (let px = 0; px < cw; px++) {
+        // Distance to the rounded-rect edge, and the inward direction.
+        const qx = Math.max(r - px, px - (cw - 1 - r), 0);
+        const qy = Math.max(r - py, py - (ch - 1 - r), 0);
+        let dist: number, nx: number, ny: number;
+        if (qx > 0 && qy > 0) {
+          const len = Math.hypot(qx, qy);
+          dist = r - len;
+          nx = (px < cw / 2 ? 1 : -1) * (qx / len);
+          ny = (py < ch / 2 ? 1 : -1) * (qy / len);
+        } else {
+          const dl = px, dr = cw - 1 - px, dt = py, db = ch - 1 - py;
+          dist = Math.min(dl, dr, dt, db);
+          nx = dist === dl ? 1 : dist === dr ? -1 : 0;
+          ny = nx !== 0 ? 0 : dist === dt ? 1 : -1;
+        }
+        const m = dist < band ? (1 - Math.max(0, dist) / band) ** 2 : 0;
+        const i = (py * cw + px) * 4;
+        img.data[i] = 128 + nx * m * 127;
+        img.data[i + 1] = 128 + ny * m * 127;
+        img.data[i + 2] = 128;
+        img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return canvas.toDataURL();
+  }
+
+  const el = (name: string, attrs: Record<string, string | number>) => {
+    const node = document.createElementNS(SVG, name);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    return node;
+  };
+
+  // Safari parses url() in backdrop-filter but does not draw it, so test for Chromium too.
+  // Phones skip the lens: every card redraws its displaced backdrop on each scroll
+  // frame, which a phone GPU cannot keep up with. The plain blur stays.
+  const lensSupported =
+    /Chrome\//.test(navigator.userAgent) &&
+    CSS.supports("backdrop-filter", "url(#a)") &&
+    matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (lensSupported) {
+    let seq = 0;
+    for (const sheet of document.querySelectorAll<HTMLElement>(".og-sheet")) {
+      // A Drawer scrolls inside its sheet, and a live backdrop filter there is
+      // redrawn every scroll frame. Its scrim blurs the page instead.
+      if (sheet.closest(".og-dw")) continue;
+      const id = `ogls${seq++}`;
+      let last = "";
+      const draw = () => {
+        const w = sheet.offsetWidth, h = sheet.offsetHeight;
+        const key = `${w}x${h}`;
+        if (!w || !h || key === last) return;
+        last = key;
+        const map = lensMap(w, h);
+        if (!map) return;
+        const svg = el("svg", { "aria-hidden": "true", class: "og-sheet-defs", focusable: "false", height: 0, width: 0 });
+        const filter = el("filter", { "color-interpolation-filters": "sRGB", filterUnits: "userSpaceOnUse", height: h, id, width: w, x: 0, y: 0 });
+        filter.append(
+          el("feImage", { height: h, href: map, preserveAspectRatio: "none", result: "map", width: w, x: 0, y: 0 }),
+          el("feDisplacementMap", { in: "SourceGraphic", in2: "map", scale: BAND * 1.4, xChannelSelector: "R", yChannelSelector: "G" }),
+        );
+        svg.append(filter);
+        sheet.querySelector(":scope > .og-sheet-defs")?.remove();
+        sheet.prepend(svg);
+        sheet.classList.add("og-sheet-lens");
+        sheet.style.backdropFilter = `blur(16px) saturate(1.8) url(#${id})`;
+      };
+      draw();
+      new ResizeObserver(draw).observe(sheet);
+    }
+  }
+</script>

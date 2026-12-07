@@ -1,0 +1,82 @@
+---
+import Button from "@/components/og/Button.astro";
+import Icon from "@/components/og/Icon.astro";
+import LiquidGlass from "@/components/og/LiquidGlass.astro";
+import { career } from "@/lib/content";
+import type { BlobShape } from "@/components/og/liquid-glass";
+
+/** One look per company card so they don't repeat: [shape, flip]. */
+const LOOKS: Array<[BlobShape, boolean]> = [
+  ["trefoil", false],
+  ["pebble", false],
+];
+/** Activities stack as content-sized droplets, each a different outline. */
+const SHAPES = [1, 2, 3] as const;
+---
+
+<section aria-labelledby="career-title" class="snap" id="career">
+  <div class="snap-inner">
+    <header class="section-head">
+      <h2 class="section-title reveal" id="career-title">{career.title}</h2>
+      <p class="section-lede reveal" style="--i: 1">{career.lede}</p>
+    </header>
+    <ol class="career-grid">
+      {
+        career.items.map((item, i) => (
+          <li class="reveal" style={`--i: ${2 + i}`}>
+            <LiquidGlass as="article" class="career-card" flip={LOOKS[i % LOOKS.length][1]} shape={LOOKS[i % LOOKS.length][0]}>
+              <p class="meta">
+                <span class="period">{item.period}</span>
+                <span>{item.role}</span>
+              </p>
+              <h3>{item.org}</h3>
+              <p class="summary">{item.brief}</p>
+              <div class="action">
+                <Button aria-haspopup="dialog" data-drawer-open={`career-${i}`} size="sm" variant="glass">
+                  {career.openLabel}
+                  <span class="sr-only"> {item.org}</span>
+                </Button>
+              </div>
+            </LiquidGlass>
+          </li>
+        ))
+      }
+      <li class="reveal" style={`--i: ${2 + career.items.length}`}>
+        <ul aria-label={career.activitiesTitle} class="activity-stack">
+          {
+            career.activities.map((a, i) => (
+              <li>
+                <LiquidGlass as="article" class="activity-card" padding="s" shape={SHAPES[i % 3]}>
+                  <span class="period">{a.period}</span>
+                  {a.href ? (
+                    <a class="title" href={a.href} rel="noreferrer" target="_blank">
+                      {a.title}
+                      <Icon name="arrow-up-right" size={16} />
+                    </a>
+                  ) : (
+                    <h4 class="title">{a.title}</h4>
+                  )}
+                  <p>{a.summary}</p>
+                  {a.links ? (
+                    <p class="activity-links">
+                      <span>{a.links.source}</span>
+                      {a.links.items.map((l, j) => (
+                        <Fragment>
+                          {j > 0 ? <span aria-hidden="true">·</span> : null}
+                          <a href={l.href} rel="noreferrer" target="_blank">
+                            {l.label}
+                            <Icon name="arrow-up-right" size={14} />
+                          </a>
+                        </Fragment>
+                      ))}
+                    </p>
+                  ) : null}
+                </LiquidGlass>
+              </li>
+            ))
+          }
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>

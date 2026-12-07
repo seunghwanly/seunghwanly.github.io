@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "./Icon.astro";
+import type { IconName } from "./icons";
+
+/** Text (default slot) OR one icon, never both. Icon-only buttons are round and need `label`. */
+type Props = Omit<HTMLAttributes<"button">, "type"> & {
+  variant?: "accent" | "glass" | "link";
+  size?: "md" | "sm";
+  icon?: IconName;
+  label?: string;
+  href?: string;
+  external?: boolean;
+};
+
+const { variant = "glass", size = "md", class: className, icon, label, href, external, ...rest } = Astro.props;
+const iconOnly = !!icon;
+const cls = ["og-btn", `og-btn-${variant}`, size === "sm" && "og-btn-sm", iconOnly && "og-btn-icon", className];
+const a11y = iconOnly ? { "aria-label": label, title: label } : {};
+---
+
+{
+  href ? (
+    <a class:list={cls} href={href} {...a11y} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+      {iconOnly ? <Icon name={icon} size={size === "sm" ? 18 : 22} strokeWidth={2} /> : <slot />}
+    </a>
+  ) : (
+    <button class:list={cls} type="button" {...a11y} {...rest}>
+      {iconOnly ? <Icon name={icon} size={size === "sm" ? 18 : 22} strokeWidth={2} /> : <slot />}
+    </button>
+  )
+}
