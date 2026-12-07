@@ -193,3 +193,78 @@ export function glassLayers(id: string, w: number, h: number, shape: Shape, flip
     `</svg>`
   );
 }
+
+/**
+ * A light version of `glassLayers` for phones. The full version builds each rim
+ * ring from blurred strokes inside masks, and WebKit paints every filter and
+ * mask into its own offscreen bitmap at device pixel ratio: eight cards held
+ * about 770MB in iOS Safari (34MB without them), enough for iOS to kill the
+ * tab. This one draws the same rings as plain gradient strokes along outlines
+ * shrunk to each ring's depth, clipped to the shape. No filter, mask or group
+ * opacity, so nothing is painted offscreen; the price is harder ring edges.
+ */
+export function glassLayersLite(id: string, w: number, h: number, shape: Shape, flip = false) {
+  const blob = typeof shape === "string";
+  const t = blob ? Math.round(Math.min(20, Math.max(14, Math.min(w, h) * 0.045))) : 10;
+  const at = (shrink: number) => (blob ? blobPath(w, h, shape, flip, shrink) : fluidPath(w, h, shape, shrink));
+  const d = at(0);
+  const u = (s: string) => `url(#${id}${s})`;
+  const box = `height="${h}" viewBox="0 0 ${w} ${h}" width="${w}"`;
+  const user = `gradientUnits="userSpaceOnUse"`;
+  // A band from `from` to `to` px in from the outline: the outline shrunk to
+  // the band's middle, stroked as wide as the band.
+  const band = (from: number, to: number, paint: string, cls: string) =>
+    `<path class="${cls}" d="${at((from + to) / 2)}" fill="none" stroke="${paint}" stroke-width="${to - from}"/>`;
+  const stops = (list: Array<[number, string, number?]>) =>
+    list
+      .map(([o, c, a = 1]) => `<stop offset="${o}" style="stop-color:${c.startsWith("--") ? `var(${c})` : c};stop-opacity:${a}"/>`)
+      .join("");
+  const lift = blob ? 22 : 14;
+  return (
+    // Shadow: a soft radial pool under the card instead of a blurred copy of it.
+    `<svg aria-hidden="true" class="og-lg-shadow" ${box}><defs>` +
+    `<radialGradient cx="50%" cy="50%" id="${id}sh" r="50%">` +
+    stops([[0, "--lg-shadow", 1], [0.8, "--lg-shadow", 0.7], [1, "--lg-shadow", 0]]) +
+    `</radialGradient></defs>` +
+    `<ellipse class="og-lgl-shadow" cx="${w / 2}" cy="${h / 2 + lift}" fill="${u("sh")}" rx="${w * 0.47}" ry="${h * 0.5}"/></svg>` +
+    `<div class="og-lg-body" style="clip-path:${u("c")};-webkit-clip-path:${u("c")}"></div>` +
+    `<svg aria-hidden="true" class="og-lg-svg" focusable="false" ${box}><defs>` +
+    `<clipPath clipPathUnits="objectBoundingBox" id="${id}c"><path d="${d}" transform="scale(${1 / w} ${1 / h})"/></clipPath>` +
+    `<clipPath id="${id}o"><path d="${d}"/></clipPath>` +
+    `<linearGradient id="${id}rb" ${user} x1="0" x2="${w}" y1="${h}" y2="0">` +
+    stops([[0, "--glow-3"], [0.22, "--accent", 0.85], [0.45, "--glow-1"], [0.62, "#fff"], [0.8, "--accent", 0.7], [1, "--glow-3"]]) +
+    `</linearGradient>` +
+    // The hues show on the lower half; the top of the rim stays clear.
+    `<linearGradient id="${id}hue" ${user} x1="0" x2="${w * 0.3}" y1="0" y2="${h}">` +
+    stops([[0, "--accent", 0.08], [0.45, "--glow-1", 0.45], [1, "--accent", 0.85]]) +
+    `</linearGradient>` +
+    `<linearGradient id="${id}top" ${user} x1="0" x2="0" y1="0" y2="${h}">` +
+    stops([[0, "#fff", 1], [0.3, "#fff", 0.35], [0.7, "#fff", 0.1], [1, "#fff", 0.6]]) +
+    `</linearGradient>` +
+    `<linearGradient id="${id}streak" ${user} x1="0" x2="0" y1="0" y2="${h}">` +
+    stops([[0, "#fff", 1], [0.25, "#fff", 0], [0.78, "#fff", 0], [1, "#fff", 0.95]]) +
+    `</linearGradient>` +
+    `<radialGradient cx="${w * 0.28}" cy="${h * 0.12}" id="${id}sheen" r="${Math.max(w, h) * 0.8}" ${user}>` +
+    stops([[0, "#fff", 0.5], [0.4, "#fff", 0.12], [1, "#fff", 0]]) +
+    `</radialGradient>` +
+    `</defs>` +
+    // Face sheen, inside the rim
+    `<path class="og-lgl-sheen" d="${at(t)}" fill="${u("sheen")}"/>` +
+    // Rim: wash, hue, top light, refracting middle, lit lip, then the glow
+    // where the rim meets the face, fading out in two steps.
+    `<g clip-path="${u("o")}">` +
+    band(0, t, "#fff", "og-lgl-wash") +
+    band(0, t, u("hue"), "og-lgl-hue") +
+    band(0, t * 0.6, u("top"), "og-lgl-light") +
+    band(t * 0.3, t * 0.8, "var(--lg-mid)", "og-lgl-mid") +
+    band(1.5, 4.5, u("streak"), "og-lgl-lip") +
+    band(t - 4, t - 1, "#fff", "og-lgl-inner") +
+    band(t - 1, t + 2, "#fff", "og-lgl-inner2") +
+    band(t + 2, t + 6, "#fff", "og-lgl-spill") +
+    band(t + 6, t + 12, "#fff", "og-lgl-spill2") +
+    `</g>` +
+    // Outer edge: a thin accent line
+    `<path class="og-lgl-edge" d="${d}" fill="none" stroke="${u("rb")}" stroke-width="1.5"/>` +
+    `</svg>`
+  );
+}
