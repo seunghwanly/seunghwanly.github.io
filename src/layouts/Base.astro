@@ -51,7 +51,9 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!==
     <meta content={ogImage} name="twitter:image" />
     <link href="/icon.png" rel="icon" sizes="96x96" type="image/png" />
     <link href="/apple-icon.png" rel="apple-touch-icon" sizes="180x180" />
-    <link as="font" crossorigin="" href="/fonts/pretendard-subset.woff2" rel="preload" type="font/woff2" />
+    <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect" />
+    <!-- Pretendard split by unicode-range: a page downloads only the chunks its text uses. -->
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link href={emphasisFont} rel="stylesheet" />

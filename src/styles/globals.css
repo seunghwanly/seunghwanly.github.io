@@ -2,14 +2,6 @@
 @import "./og-tokens.css";
 @import "./og-components.css";
 
-@font-face {
-  font-family: "Pretendard Variable";
-  src: url("/fonts/pretendard-subset.woff2") format("woff2-variations"), url("/fonts/pretendard-subset.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 /* ------------------------------------------------------------------ *
  * Page. Three sections, one viewport tall each, snapping by height.
  * Breakpoints (Orbit Glass tokens): 360 / 480 / 960 / 1280, mobile first.

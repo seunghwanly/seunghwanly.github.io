@@ -27,7 +27,6 @@ npm run deploy   # dist/ 를 gh-pages 브랜치에 올림 (--dry-run 으로 미�
 - `src/lib/content.ts`: **화면에 보이는 모든 문구** — 여기만 고치면 된다
 - `src/lib/schema.dto.ts`: `content.ts`의 타입 정의
 - `src/styles/`: 전역 스타일과 Orbit Glass 토큰·컴포넌트 CSS
-- `assets/fonts/`: Pretendard 원본. `scripts/subset-font.mjs`가 빌드 전에 사이트에 쓰인 글자만 남겨 `public/fonts/`에 WOFF2로 만든다
 - `public/`: 일러스트, 아이콘, Open Graph 이미지, 프로젝트 다이어그램 SVG
 - `diagrams/`: 프로젝트 다이어그램 원본(Excalidraw)
 - `scripts/deploy-pages.mjs`: `dist/`를 `gh-pages` 브랜치로 배포
