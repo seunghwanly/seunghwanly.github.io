@@ -297,7 +297,7 @@ export const career: CareerCopy = {
                 },
                 {
                   value: "23.3% → 3.0%",
-                  label: "스토어 스크롤 16ms 초과",
+                  label: "스토어 스크롤 16ms 초과 프레임",
                   basis: "당시 측정 · S24+",
                 },
               ],
