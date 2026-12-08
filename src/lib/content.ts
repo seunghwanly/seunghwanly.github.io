@@ -24,7 +24,7 @@ export const site: SiteCopy = {
     defaultTitle: "이승환 — Frontend Engineer",
     titleTemplate: "%s · 이승환",
     description:
-      "모바일(Flutter)에서 시작해 웹·인프라·모니터링까지 넓혀 온 Frontend Engineer 이승환의 포트폴리오.",
+      "모바일(Flutter)에서 시작해 웹·인프라·모니터링까지 영역을 넓혀 온 Frontend Engineer 이승환의 포트폴리오.",
     applicationName: "Seunghwan Lee Portfolio",
     keywords: [
       "Frontend Engineer",
@@ -52,8 +52,8 @@ export const site: SiteCopy = {
 export const identity: IdentityCopy = {
   navLabel: "소개",
   intro: [
-    "모바일(Flutter)에서 시작해 웹·인프라·모니터링까지 확장.",
-    "앱 심사에 묶이지 않는 웹 배포로, 작은 변경을 자주 내보내는 구조 설계.",
+    "모바일(Flutter)에서 시작해 웹·인프라·모니터링까지 넓혀 온 프론트엔드 엔지니어.",
+    "앱 심사에 묶이지 않는 웹 배포로, 작은 변경을 자주 내보내는 구조를 만드는 일에 집중.",
   ],
   principlesLabel: "일하는 원칙",
   principles: [
@@ -77,13 +77,13 @@ export const identity: IdentityCopy = {
 export const career: CareerCopy = {
   navLabel: "경력",
   title: "경력과 활동",
-  lede: "같은 규칙 아래에서 개발하도록 규칙과 CI 검증을 표준화하고, 팀이 효율적으로 일하는 환경 구축.",
+  lede: "모두가 같은 규칙 아래에서 개발할 수 있도록 규칙과 CI 검증을 표준화하고, 팀이 효율적으로 일하는 환경을 만들어 온 기록.",
   items: [
     {
       period: "2023.06 – 현재",
       org: "ppbstudios",
       role: "플랫폼팀(커머셜) · 프론트엔드",
-      brief: "프론트엔드 기술 결정과 AI 하네스 구축 담당. 비정상·공격성 요청 주기적 모니터링과 차단.",
+      brief: "프론트엔드 기술 결정과 AI 하네스 구축을 맡고, 비정상·공격성 요청을 주기적으로 살펴 대응.",
       summary:
         "콘택트렌즈 브랜드 4개(윙크·하파크리스틴·츄렌즈·젬아워)와 제휴 안경원 804곳을 잇는 O2O 커머스예요. 윙크 앱은 로그인 MAU 8.5만(2026.09), 앱 예약 월 2~3만 건이에요. 여기서 프론트엔드 기술 결정과 AI 하네스 구축을 맡고 있고, 이상한 요청이나 공격성 요청도 주기적으로 살피고 막아요.",
       groups: [
@@ -193,7 +193,7 @@ export const career: CareerCopy = {
       period: "2022.02 – 2023.06",
       org: "Databank",
       role: "모바일 엔지니어 → 모바일 파트 리드",
-      brief: "AI 토플 채점 서비스 TestGlider의 첫 모바일 앱 개발과 출시.",
+      brief: "AI 토플 채점 서비스 TestGlider의 첫 모바일 앱을 개발해 출시.",
       summary:
         "AI 토플 채점 서비스 TestGlider의 첫 모바일 앱을 만들어 출시했어요. 2022.08부터는 플랫폼개발팀에서 모바일 파트 리드를 맡았어요.",
       groups: [
@@ -239,13 +239,13 @@ export const career: CareerCopy = {
     {
       period: "2025.06 – 현재",
       title: "kakao_maps_flutter",
-      summary: "Android·iOS Kakao Maps SDK v2를 Flutter에서 쓰는 패키지를 pub.dev에 배포하고 유지.",
+      summary: "Android·iOS Kakao Maps SDK v2를 Flutter에서 쓸 수 있는 패키지를 pub.dev에 배포하고 꾸준히 유지.",
       href: "https://pub.dev/packages/kakao_maps_flutter",
     },
     {
       period: "2022.10 – 2022.12",
       title: "Dart·Flutter 강의",
-      summary: "Goorm 2개 과정 제작, Comento 5주 실무 강의.",
+      summary: "Goorm에서 2개 과정을 만들고, Comento에서 5주 실무 강의를 진행.",
       links: {
         source: "Goorm",
         items: [
@@ -269,7 +269,7 @@ export const career: CareerCopy = {
 export const projects: ProjectsCopy = {
   navLabel: "프로젝트",
   title: "주요 프로젝트",
-  lede: "회사에서 맡은 역할을 가장 잘 보여 주는 세 가지.",
+  lede: "회사에서 맡은 역할을 가장 잘 보여 주는 세 가지 프로젝트.",
   openLabel: "자세히 보기",
   closeLabel: "닫기",
   headings: {
@@ -284,12 +284,12 @@ export const projects: ProjectsCopy = {
     {
       id: "monorepo",
       illustration: "layers",
-      roleTag: "구조 설계와 운영",
+      roleTag: "구조를 정하고 운영하기",
       title: "모노레포 설계 및 운영",
       period: "2026.03 – 현재",
       org: "ppbstudios",
       summary:
-        "Vue2, Flutter Web, RN Web으로 흩어진 웹을 서버 리소스 기준으로 나눠 한 저장소로 통합.",
+        "Vue2, Flutter Web, RN Web으로 흩어져 있던 웹을 서버 리소스 기준으로 나눠 한 저장소로 통합.",
       headline: {
         value: "4.5분 → 2.9분",
         label: "PR 검증 CI 소요 시간(중앙값)",
@@ -321,12 +321,12 @@ export const projects: ProjectsCopy = {
     {
       id: "membership",
       illustration: "smartphone",
-      roleTag: "여러 브랜드에 걸친 기능 출시",
+      roleTag: "여러 브랜드에 걸친 기능 내보내기",
       title: "통합멤버십 2차 · 통합계정 로그인",
       period: "2026.09 – 현재",
       org: "ppbstudios",
       summary:
-        "점유인증에 머물던 가입을 본인인증 기반 통합멤버십으로 전환하고 전 브랜드에 적용.",
+        "점유인증에 머물던 가입을 본인인증 기반 통합멤버십으로 바꾸고, 전 브랜드에 적용.",
       headline: {
         value: "77.7%",
         label: "라이브 첫 주 가입 세션 전환",
@@ -359,12 +359,12 @@ export const projects: ProjectsCopy = {
     {
       id: "agent-harness",
       illustration: "terminal",
-      roleTag: "팀이 AI와 일하는 환경 구축",
+      roleTag: "팀이 AI와 일하는 환경 만들기",
       title: "AI 하네스 구축",
       period: "2026.04 – 현재",
       org: "ppbstudios",
       summary:
-        "규칙은 에이전트가 읽는 파일에 두고, 그 파일과 코드의 일치 여부는 CI가 검사.",
+        "규칙은 에이전트가 읽는 파일에 두고, 그 파일이 코드와 맞는지는 CI가 검사하도록 구성.",
       headline: {
         value: "87%",
         label: "dev 커밋 중 AI 공동 작성",
