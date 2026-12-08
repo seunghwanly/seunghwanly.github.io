@@ -233,7 +233,7 @@ export const career: CareerCopy = {
     {
       period: "2026.07",
       title: "Datadog Flutter SDK 기여",
-      summary: "앱 RUM에서 URL query가 보이지 않던 문제를, 앱마다 우회하는 대신 dd-sdk-flutter에 query 파싱을 기여해 해결.",
+      summary: "앱 RUM에서 URL query가 보이지 않던 문제를 앱마다 따로 우회하지 않고, dd-sdk-flutter에 query 파싱 기능을 직접 기여해 해결.",
       href: "https://github.com/DataDog/dd-sdk-flutter/pull/1069",
     },
     {
