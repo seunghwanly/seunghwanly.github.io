@@ -27,9 +27,17 @@ import { career } from "@/lib/content";
                 <h4>{c.title}</h4>
                 <dl class="cs-body">
                   <dt>{career.caseLabels.problem}</dt>
-                  <dd>{c.problem}</dd>
+                  <dd>
+                    <ul class="cs-list">
+                      {c.problem.map((line) => <li>{line}</li>)}
+                    </ul>
+                  </dd>
                   <dt>{career.caseLabels.work}</dt>
-                  <dd>{c.work}</dd>
+                  <dd>
+                    <ul class="cs-list">
+                      {c.work.map((line) => <li>{line}</li>)}
+                    </ul>
+                  </dd>
                 </dl>
                 {c.metrics ? (
                   <ul class="cs-metrics">

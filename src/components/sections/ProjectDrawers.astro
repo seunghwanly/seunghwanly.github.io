@@ -20,15 +20,21 @@ import { projects } from "@/lib/content";
         <div class="dw-main">
           <div class="dw-block">
             <h3>{projects.headings.myRole}</h3>
-            <p>{p.myRole}</p>
+            <ul class="dot-list">
+              {p.myRole.map((line) => <li>{line}</li>)}
+            </ul>
           </div>
           <div class="dw-block">
             <h3>{projects.headings.problem}</h3>
-            <p>{p.problem}</p>
+            <ul class="dot-list">
+              {p.problem.map((line) => <li>{line}</li>)}
+            </ul>
           </div>
           <div class="dw-block">
             <h3>{projects.headings.decision}</h3>
-            <p>{p.decision}</p>
+            <ul class="dot-list">
+              {p.decision.map((line) => <li>{line}</li>)}
+            </ul>
             {p.diagram ? (
               <figure class="dw-figure">
                 <a class="dw-figure-scroll" href={`/diagrams/${p.id}.svg`} rel="noopener" target="_blank">

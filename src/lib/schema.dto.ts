@@ -77,8 +77,9 @@ export type CareerCase = {
   tag: string;
   period: string;
   title: string;
-  problem: string;
-  work: string;
+  /** 목록으로 나열되는 항목. 한 항목에 한 가지 사실만 씁니다. */
+  problem: string[];
+  work: string[];
   /** 지식그래프 결과 노트의 등급(git·datadog·당시 측정)만 씁니다. */
   metrics?: Metric[];
 };
@@ -132,9 +133,10 @@ export type Project = {
   headline: Metric;
   stack: string[];
   /** Drawer 본문. */
-  myRole: string;
-  problem: string;
-  decision: string;
+  /** 아래 네 칸은 모두 목록으로 나열됩니다. 한 항목에 한 가지 사실만 씁니다. */
+  myRole: string[];
+  problem: string[];
+  decision: string[];
   work: string[];
   results: Metric[];
   note?: string;
