@@ -498,7 +498,7 @@ export const projects: ProjectsCopy = {
           basis: "git · 같은 기간",
         },
       ],
-      note: "츄렌즈 자사몰, 주문서, 윙크 웹이 인증·상품·주문 feature를 공유. feature 하나를 고치면 여러 앱이 함께 바뀌므로, 그 앱들까지 CI에서 함께 검사.",
+      note: "윙크, 하파크리스틴, 츄렌즈, 젬아워가 장바구니, 주문서, 예약내역 같은 공통 서비스와 features를 공유. CI는 수정된 범위만 검사하고, 배포도 수정된 범위만 진행.",
       diagram: {
         alt: "이전: Vue2, Flutter Web, RN Web 웹앱이 따로 있고, 디자인 시스템 저장소는 npm 배포와 버전 업을 거쳐 반영. 현재: 한 저장소 안에서 apps 5개가 features 29개를, features가 packages 9개를 사용하고, features는 하나의 서버 endpoint를 호출.",
         caption:
