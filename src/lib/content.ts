@@ -130,14 +130,14 @@ export const career: CareerCopy = {
               ],
               metrics: [
                 {
-                  value: "87%",
-                  label: "default 브랜치 AI 작성",
-                  basis: "git · 1,854 / 2,130 (2026-04~12)",
+                  value: "1,800개",
+                  label: "dev 머지 PR",
+                  basis: "GitHub · 2026-04-01~12-08",
                 },
                 {
-                  value: "0.8%",
-                  label: "revert 커밋",
-                  basis: "git · 15건",
+                  value: "+177%",
+                  label: "월평균 머지 PR",
+                  basis: "GitHub · 도입 첫 3개월 대비 최근 3개월",
                 },
                 {
                   value: "14개",
@@ -207,9 +207,14 @@ export const career: CareerCopy = {
               ],
               metrics: [
                 {
-                  value: "77.7 → 79.3%",
-                  label: "가입 세션 전환",
-                  basis: "datadog · 라이브 첫 주 → 전 브랜드 적용 주",
+                  value: "9.2만 명",
+                  label: "출시 후 본인인증 통합 회원",
+                  basis: "운영 DB · 2026-09-22~12-08",
+                },
+                {
+                  value: "2.9배",
+                  label: "일평균 본인인증 가입",
+                  basis: "운영 DB · 출시 전 3개월 대비 출시 후",
                 },
               ],
             },
@@ -510,9 +515,9 @@ export const projects: ProjectsCopy = {
       summary:
         "점유인증에 머물던 가입을 본인인증 기반 통합멤버십으로 바꾸고, 전 브랜드에 적용했어요.",
       headline: {
-        value: "77.7%",
-        label: "라이브 첫 주 가입 세션 전환",
-        basis: "datadog · Product Analytics 퍼널, 7,793 / 10,030 세션",
+        value: "9.2만 명",
+        label: "출시 후 본인인증 통합 회원",
+        basis: "운영 DB · 2026-09-22~12-08, 계정 14.6만 개 통합",
       },
       stack: [
         "React",
@@ -546,6 +551,21 @@ export const projects: ProjectsCopy = {
       ],
       results: [
         {
+          value: "92,200명",
+          label: "출시 후 본인인증 통합 회원",
+          basis: "운영 DB · 2026-09-22~12-08",
+        },
+        {
+          value: "146,500개",
+          label: "통합 회원에 묶인 브랜드 계정",
+          basis: "운영 DB · 2026-09-22~12-08",
+        },
+        {
+          value: "2.9배",
+          label: "일평균 본인인증 가입",
+          basis: "운영 DB · 출시 전 3개월 대비 출시 후",
+        },
+        {
           value: "77.7%",
           label: "라이브 첫 주 가입 세션 전환",
           basis: "datadog · 7,793 / 10,030, 9/22~9/28",
@@ -577,9 +597,9 @@ export const projects: ProjectsCopy = {
       summary:
         "규칙은 에이전트가 읽는 파일에 두고, 그 파일이 코드와 맞는지는 CI가 검사하게 했어요.",
       headline: {
-        value: "87%",
-        label: "default 브랜치 AI 작성",
-        basis: "git · 1,854 / 2,130, 2026-04~12, merge 제외",
+        value: "+177%",
+        label: "월평균 머지 PR",
+        basis: "GitHub · 도입 첫 3개월 대비 최근 3개월",
       },
       stack: [
         "AGENTS.md",
@@ -611,9 +631,19 @@ export const projects: ProjectsCopy = {
       ],
       results: [
         {
-          value: "87%",
-          label: "default 브랜치 AI 작성",
-          basis: "git · 1,854 / 2,130 (2026-04~12)",
+          value: "1,800개",
+          label: "dev 머지 PR",
+          basis: "GitHub · 2026-04-01~12-08",
+        },
+        {
+          value: "+177%",
+          label: "월평균 머지 PR",
+          basis: "GitHub · 2026-04~06 대비 2026-09~11",
+        },
+        {
+          value: "88%",
+          label: "AI 공동 작성 PR",
+          basis: "GitHub · Co-authored-by 기준",
         },
         {
           value: "0.8%",
@@ -631,7 +661,7 @@ export const projects: ProjectsCopy = {
           basis: "git · 2026-10-24",
         },
       ],
-      note: "AI 작성은 AI가 참여했다는 표시일 뿐, 단독 작성의 의미는 아님. 하네스 이전과 비교할 기준이 없어 'AGENTS.md 덕분'이라는 인과는 주장하지 않음. 에이전트가 고친 코드를 검증하는 방법은 아직 탐색 중.",
+      note: "AI 공동 작성은 AI가 참여했다는 표시일 뿐, 단독 작성의 의미는 아님. 저장소가 2026-03에 만들어져 하네스 이전 기준이 없어, PR 증가는 도입 첫 3개월과 최근 3개월 비교. 같은 기간 PR 작성자가 1명에서 7명으로 늘어난 영향도 포함이라 'AGENTS.md 덕분'이라는 인과는 주장하지 않음. 에이전트가 고친 코드를 검증하는 방법은 아직 탐색 중.",
       diagram: {
         alt: "이슈를 받은 에이전트가 CLAUDE.md 진입점과 AGENTS.md 24개를 읽고 PR 생성. CI harness gates가 계층 경계를 넘는 의존과 없어진 경로를 가리키는 문서를 검사해, 위반이면 차단 후 에이전트가 재수정, 통과하면 n8n이 관련자를 태그하고 사람이 리뷰 후 머지.",
         caption:
