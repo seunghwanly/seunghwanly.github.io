@@ -636,6 +636,11 @@ export const projects: ProjectsCopy = {
           basis: "GitHub · Co-authored-by 기준",
         },
         {
+          value: "0.6%",
+          label: "AI 공동 작성 커밋 중 revert",
+          basis: "git · 11 / 1,831, 2026-04~12",
+        },
+        {
           value: "14개",
           label: "CI 검사",
           basis: "git · 2026-12-08 기준",
