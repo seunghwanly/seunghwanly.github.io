@@ -293,7 +293,7 @@ export const career: CareerCopy = {
                 {
                   value: "32.9% → 1.0%",
                   label: "GNB 접기 16ms 초과 프레임",
-                  basis: "당시 측정 · S24+",
+                  basis: "당시 측정 · S24+, 세 변경 합산",
                 },
                 {
                   value: "23.3% → 3.0%",
