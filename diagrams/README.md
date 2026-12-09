@@ -6,6 +6,22 @@
 - `<id>.excalidraw`: 위 원본을 변환한 파일. https://excalidraw.com 에서 열어 그대로 편집할 수 있어요.
 - `public/diagrams/<id>.svg`: 화면에 쓰는 SVG. 글꼴은 Pretendard로 바꾸고 배경은 투명하게 내보냈어요.
 
+선은 한 줄로 그려요. 도형과 화살표의 `roughness`를 0(excalidraw.com에서는 Sloppiness → Architect)으로 둬요.
+기본값 1은 손그림처럼 선을 두 번 겹쳐 그려요.
+
+색은 포트폴리오 토큰(`src/styles/og-tokens.css`)에서 골라요. 회색과 포인트 블루만 쓰고, 빨강은 "차단"에만 써요.
+
+| 쓰임 | 채움 | 테두리(1px) | 글자 |
+| --- | --- | --- | --- |
+| 기본 상자 | `#f2f4f6` | `#d1d6db` | `#333d4b` |
+| 강조 상자 | `#e8f0fe` | `#acc9ff` | `#1b64da` |
+| 핵심 상자(그림마다 하나) | `#1b64da` | `#1b64da` | `#ffffff` |
+| 차단 | `#ffeeee` | `#ffb8bd` | `#e42939` |
+| 화살표(2px) | - | 기본 `#6b7684`, 강조 `#1b64da`, 차단 `#e42939` | - |
+| 설명 문구 | - | - | `#6b7684` |
+
+화살표에 붙는 말은 화살표 label로 넣지 않고 선 옆에 따로 적어요. label은 선 위에 놓여서 글자와 선이 붙어 보여요.
+
 `<id>`는 `src/lib/content.ts`의 프로젝트 `id`와 같아요. 그림 설명(alt)과 캡션은 그 프로젝트의 `diagram`에 있어요.
 
 excalidraw.com에서 고쳤다면 SVG로 내보내 `public/diagrams/<id>.svg`를 바꾸고, `<text>`의
