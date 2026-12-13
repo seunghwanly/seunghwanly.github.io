@@ -1,0 +1,20 @@
+[
+{"type":"text","id":"t","x":0,"y":0,"text":"컨벤션 파일 구조 · AGENTS.md 24개","fontSize":18,"strokeColor":"#1b64da"},
+{"type":"rectangle","id":"root","x":278,"y":40,"width":250,"height":52,"roughness":0,"roundness":{"type":3},"backgroundColor":"#1b64da","fillStyle":"solid","strokeColor":"#1b64da","strokeWidth":1,"label":{"text":"루트 AGENTS.md · 1","fontSize":18,"strokeColor":"#ffffff"}},
+{"type":"arrow","id":"r-mid","x":403,"y":96,"width":0,"height":44,"roughness":0,"roundness":null,"points":[[0,0],[0,44]],"strokeColor":"#1b64da","strokeWidth":2,"endArrowhead":"arrow"},
+{"type":"arrow","id":"r-left","x":403,"y":96,"width":278,"height":44,"roughness":0,"roundness":null,"points":[[0,0],[0,20],[-278,20],[-278,44]],"strokeColor":"#1b64da","strokeWidth":2,"endArrowhead":"arrow"},
+{"type":"arrow","id":"r-right","x":403,"y":96,"width":278,"height":44,"roughness":0,"roundness":null,"points":[[0,0],[0,20],[278,20],[278,44]],"strokeColor":"#1b64da","strokeWidth":2,"endArrowhead":"arrow"},
+{"type":"rectangle","id":"apps-g","x":0,"y":144,"width":250,"height":136,"roughness":0,"roundness":{"type":3},"backgroundColor":"#e8f0fe","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"strokeStyle":"dashed"},
+{"type":"text","id":"apps-t","x":14,"y":153,"text":"apps","fontSize":15,"strokeColor":"#1b64da"},
+{"type":"rectangle","id":"apps-area","x":12,"y":180,"width":226,"height":40,"roughness":0,"roundness":{"type":3},"backgroundColor":"#ffffff","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"label":{"text":"영역 AGENTS.md · 1","fontSize":16,"strokeColor":"#191f28"}},
+{"type":"rectangle","id":"apps-ws","x":12,"y":228,"width":226,"height":40,"roughness":0,"roundness":{"type":3},"backgroundColor":"#ffffff","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"label":{"text":"workspace별 AGENTS.md · 6","fontSize":16,"strokeColor":"#191f28"}},
+{"type":"rectangle","id":"features-g","x":278,"y":144,"width":250,"height":136,"roughness":0,"roundness":{"type":3},"backgroundColor":"#e8f0fe","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"strokeStyle":"dashed"},
+{"type":"text","id":"features-t","x":292,"y":153,"text":"features","fontSize":15,"strokeColor":"#1b64da"},
+{"type":"rectangle","id":"features-area","x":290,"y":180,"width":226,"height":40,"roughness":0,"roundness":{"type":3},"backgroundColor":"#ffffff","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"label":{"text":"영역 AGENTS.md · 1","fontSize":16,"strokeColor":"#191f28"}},
+{"type":"rectangle","id":"features-ws","x":290,"y":228,"width":226,"height":40,"roughness":0,"roundness":{"type":3},"backgroundColor":"#ffffff","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"label":{"text":"workspace별 AGENTS.md · 5","fontSize":16,"strokeColor":"#191f28"}},
+{"type":"rectangle","id":"packages-g","x":556,"y":144,"width":250,"height":136,"roughness":0,"roundness":{"type":3},"backgroundColor":"#e8f0fe","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"strokeStyle":"dashed"},
+{"type":"text","id":"packages-t","x":570,"y":153,"text":"packages","fontSize":15,"strokeColor":"#1b64da"},
+{"type":"rectangle","id":"packages-area","x":568,"y":180,"width":226,"height":40,"roughness":0,"roundness":{"type":3},"backgroundColor":"#ffffff","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"label":{"text":"영역 AGENTS.md · 1","fontSize":16,"strokeColor":"#191f28"}},
+{"type":"rectangle","id":"packages-ws","x":568,"y":228,"width":226,"height":40,"roughness":0,"roundness":{"type":3},"backgroundColor":"#ffffff","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"label":{"text":"workspace별 AGENTS.md · 9","fontSize":16,"strokeColor":"#191f28"}},
+{"type":"text","id":"n","x":0,"y":296,"text":"루트 1 · 영역 3 · workspace 20 · 디렉토리별로 컨벤션을 정리해 에이전트에게 컨텍스트로 제공","fontSize":15,"strokeColor":"#6b7684"}
+]
