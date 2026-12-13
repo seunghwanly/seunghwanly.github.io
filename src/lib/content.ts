@@ -140,8 +140,8 @@ export const career: CareerCopy = {
                   basis: "GitHub · 도입 첫 3개월 대비 최근 3개월",
                 },
                 {
-                  value: "14개",
-                  label: "CI 검사",
+                  value: "21개",
+                  label: "CI 하네스 검사 · 영향받는 범위만 실행",
                   basis: "GitHub · 2026-12-08 기준",
                 },
               ],
@@ -513,7 +513,7 @@ export const projects: ProjectsCopy = {
       diagrams: [
         {
           id: "monorepo-migration",
-          alt: "이전: Vue2 웹 repository에 츄렌즈·젬아워·하파크리스틴, Flutter 앱 repository에 iOS·Android·Web 앱, 통합멤버십은 Flutter Web에서 RN Web, 디자인 시스템은 별도 repository. 지금: monorepo 하나에 chuu-web·gem-web·winc-web(Next.js), inner-order-web·member-web(Vite), packages. 츄렌즈·젬아워·통합멤버십·디자인 시스템은 스택을 바꿔 이전. 하파크리스틴과 Flutter 앱은 그대로 두고 inner-order-web·winc-web 화면을 webview·iframe·embed로 불러옴.",
+          alt: "이전: 브랜드 웹(Vue2) repository에 츄렌즈·젬아워·하파크리스틴, 윙크 앱(Flutter) repository에 iOS·Android·Web, 통합멤버십은 Flutter Web에서 RN Web, 디자인 시스템은 별도 repository. 지금: monorepo 하나에 츄렌즈·젬아워·윙크 웹(Next.js), 공통 앱 서비스·통합멤버십(Vite), packages. 츄렌즈·젬아워·통합멤버십·디자인 시스템은 스택을 바꿔 이전. 하파크리스틴과 윙크 앱은 그대로 두고 공통 앱 서비스·윙크 웹 화면을 webview·iframe·embed로 불러옴.",
           caption:
             "서비스마다 다른 repository와 스택에 있던 웹을 한 repository로 이전.",
         },
@@ -593,7 +593,7 @@ export const projects: ProjectsCopy = {
       diagrams: [
         {
           id: "membership-flow",
-          alt: "브랜드 웹(4개 브랜드)과 윙크 앱의 로그인이 회원 웹앱의 통합계정로그인 플로우 하나로 진입. 플로우는 통합 동의, 본인확인 안내, KCP PASS 본인인증, 완료(하나의 유저 계정) 순서이고 매장연동도 같은 플로우 안에서 진행. 점유인증으로 가입되던 하위 버전 윙크 앱은 강제 업데이트로 차단.",
+          alt: "브랜드 웹(4개 브랜드)과 윙크 앱의 로그인이 회원 웹앱의 통합계정로그인 플로우 하나로 진입. 플로우는 통합 동의, 본인확인 안내, KCP PASS 본인인증, 완료(통합 회원) 순서이고 매장연동도 같은 플로우 안에서 진행. 점유인증으로 가입되던 하위 버전 윙크 앱은 강제 업데이트로 차단.",
           caption:
             "모든 서비스의 로그인을 플로우 하나로 대체하고, 본인인증을 필수 단계로 지정.",
         },
@@ -669,8 +669,8 @@ export const projects: ProjectsCopy = {
           basis: "GitHub · 11 / 1,831, 2026-04~12",
         },
         {
-          value: "14개",
-          label: "CI 검사",
+          value: "21개",
+          label: "CI 하네스 검사 · 영향받는 범위만 실행",
           basis: "GitHub · 2026-12-08 기준",
         },
         {
@@ -689,7 +689,7 @@ export const projects: ProjectsCopy = {
         },
         {
           id: "agent-harness-ci",
-          alt: "에이전트와 팀원의 PR이 올라오면 merge 전 CI가 항목을 하나씩 검사. 하네스 검사: AGENTS.md 정책 누락, 없어진 경로를 가리키는 문서, 계층을 넘는 의존. 타입 검사: 타입 오류. lint: 타입 단언 as, zod schema의 catch·coerce·transform, 여러 줄 주석, console 직접 호출, React hooks 규칙. 테스트: 단위 테스트. 하나라도 실패하면 차단되어 다시 수정하고, 모두 통과하면 코드 리뷰 후 머지.",
+          alt: "에이전트와 팀원의 PR이 올라오면 merge 전 CI가 바뀐 범위만 항목별로 검사. 하네스 검사 21개 항목은 에이전트 문서나 공통 설정이 바뀔 때, 타입 검사·lint·테스트는 영향받는 workspace만 실행. 하네스 검사: AGENTS.md 정책 누락, 없어진 경로를 가리키는 문서, 계층을 넘는 의존. 타입 검사: 타입 오류. lint: 타입 단언 as, zod schema의 catch·coerce·transform, 여러 줄 주석, console 직접 호출, React hooks 규칙. 테스트: 단위 테스트. 하나라도 실패하면 차단되어 다시 수정하고, 모두 통과하면 코드 리뷰 후 머지.",
           caption:
             "컨벤션은 merge 전 CI가 항목별로 검사하고, 통과한 PR만 코드 리뷰.",
         },
