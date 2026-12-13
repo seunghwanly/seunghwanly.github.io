@@ -470,7 +470,7 @@ export const projects: ProjectsCopy = {
       ],
       problem: [
         "웹 서비스 Vue2, Flutter Web, React Native Web로 분산",
-        "디저인시스템(WDS)은 다른 Repository 관리하고 있어 npm 배포·버전 업을 해야 앱에 반영",
+        "디자인시스템(WDS)은 다른 Repository 관리하고 있어 npm 배포·버전 업을 해야 앱에 반영",
       ],
       decision: [
         "하나의 서버를 바라보는 여러 서비스 → 비즈니스 로직 가능",
