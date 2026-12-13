@@ -16,8 +16,8 @@
 {"type":"rectangle","id":"u","x":470,"y":36,"width":336,"height":232,"roughness":0,"roundness":{"type":3},"backgroundColor":"#e8f0fe","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"strokeStyle":"dashed"},
 {"type":"text","id":"u-t","x":484,"y":45,"text":"본인인증(KCP PASS) 값 기준","fontSize":15,"strokeColor":"#1b64da"},
 {"type":"rectangle","id":"user","x":482,"y":134,"width":312,"height":60,"roughness":0,"roundness":{"type":3},"backgroundColor":"#1b64da","fillStyle":"solid","strokeColor":"#1b64da","strokeWidth":1,"label":{"text":"하나의 유저 계정","fontSize":18,"strokeColor":"#ffffff"}},
-{"type":"rectangle","id":"n1","x":0,"y":292,"width":330,"height":52,"roughness":0,"roundness":{"type":3},"backgroundColor":"#f2f4f6","fillStyle":"solid","strokeColor":"#d1d6db","strokeWidth":1,"label":{"text":"브랜드 계정 146,500개","fontSize":16,"strokeColor":"#333d4b"}},
+{"type":"rectangle","id":"n1","x":0,"y":292,"width":330,"height":52,"roughness":0,"roundness":{"type":3},"backgroundColor":"#f2f4f6","fillStyle":"solid","strokeColor":"#d1d6db","strokeWidth":1,"label":{"text":"브랜드 계정 15.2만 개","fontSize":16,"strokeColor":"#333d4b"}},
 {"type":"arrow","id":"n-a","x":338,"y":318,"width":124,"height":0,"roughness":0,"roundness":null,"points":[[0,0],[124,0]],"strokeColor":"#1b64da","strokeWidth":2,"endArrowhead":"arrow"},
-{"type":"rectangle","id":"n2","x":470,"y":292,"width":336,"height":52,"roughness":0,"roundness":{"type":3},"backgroundColor":"#e8f0fe","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"label":{"text":"통합 회원 92,200명","fontSize":16,"strokeColor":"#1b64da"}},
-{"type":"text","id":"n-t","x":0,"y":356,"text":"운영 DB · 2026-09-22~12-08 · 통합 회원 한 명에 브랜드 계정이 평균 1.6개","fontSize":14,"strokeColor":"#6b7684"}
+{"type":"rectangle","id":"n2","x":470,"y":292,"width":336,"height":52,"roughness":0,"roundness":{"type":3},"backgroundColor":"#e8f0fe","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1,"label":{"text":"통합 회원 9.5만 명","fontSize":16,"strokeColor":"#1b64da"}},
+{"type":"text","id":"n-t","x":0,"y":356,"text":"운영 DB · 2026-09-22~12-12 · 통합 회원 한 명에 브랜드 계정이 평균 1.6개","fontSize":14,"strokeColor":"#6b7684"}
 ]

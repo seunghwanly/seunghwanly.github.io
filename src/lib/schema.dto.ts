@@ -145,7 +145,7 @@ export type Project = {
   results: Metric[];
   note?: string;
   /**
-   * "판단" 아래에 차례로 붙는 그림. `id`가 파일 이름입니다.
+   * "분석" 아래에 차례로 붙는 그림. `id`가 파일 이름입니다.
    * 원본은 `diagrams/<id>.excalidraw`, 화면용은 `public/diagrams/<id>.svg`.
    */
   diagrams?: { id: string; alt: string; caption: string }[];

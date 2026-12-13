@@ -1,6 +1,6 @@
 # 프로젝트 다이어그램
 
-주요 프로젝트 drawer의 "판단" 아래에 붙는 그림이에요.
+주요 프로젝트 drawer의 "분석" 아래에 붙는 그림이에요.
 
 - `<id>.json`: 손으로 쓰는 원본(Excalidraw element skeleton). 좌표와 문구를 여기서 고쳐요.
 - `<id>.excalidraw`: 위 원본을 변환한 파일. https://excalidraw.com 에서 열어 그대로 편집할 수 있어요.
