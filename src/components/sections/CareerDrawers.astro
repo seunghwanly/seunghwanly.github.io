@@ -3,6 +3,7 @@
  * Detail drawers for the company cards in Career.astro, one per company.
  * Rendered at the end of <body> like ProjectDrawers.
  */
+import Basis from "@/components/Basis.astro";
 import Drawer from "@/components/og/Drawer.astro";
 import { career } from "@/lib/content";
 ---
@@ -45,7 +46,7 @@ import { career } from "@/lib/content";
                       <li>
                         <b>{m.value}</b>
                         <span class="label">{m.label}</span>
-                        <span class="basis">{m.basis}</span>
+                        <Basis text={m.basis} />
                       </li>
                     ))}
                   </ul>

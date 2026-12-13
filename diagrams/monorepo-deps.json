@@ -1,0 +1,15 @@
+[
+{"type":"text","id":"tp","x":0,"y":0,"text":"monorepo 안의 의존 구조 · 위에서 아래로만 의존, 반대 방향은 CI가 차단","fontSize":18,"strokeColor":"#1b64da"},
+{"type":"line","id":"apps","x":303,"y":44,"width":324.13793103448273,"height":72,"roughness":0,"roundness":null,"points":[[0,0],[200,0],[262.0689655172414,72],[-62.06896551724137,72],[0,0]],"backgroundColor":"#e8f0fe","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1},
+{"type":"text","id":"apps-t","x":403,"y":56,"text":"apps · 5\n배포 단위","fontSize":18,"strokeColor":"#1b64da","textAlign":"center"},
+{"type":"line","id":"features","x":234.0344827586207,"y":124,"width":462.06896551724134,"height":72,"roughness":0,"roundness":null,"points":[[0,0],[337.9310344827586,0],[400,72],[-62.06896551724137,72],[0,0]],"backgroundColor":"#1b64da","fillStyle":"solid","strokeColor":"#1b64da","strokeWidth":1},
+{"type":"text","id":"features-t","x":403,"y":136,"text":"features · 29\n서버 리소스 단위","fontSize":18,"strokeColor":"#ffffff","textAlign":"center"},
+{"type":"line","id":"packages","x":165.0689655172414,"y":204,"width":600,"height":72,"roughness":0,"roundness":null,"points":[[0,0],[475.8620689655172,0],[537.9310344827586,72],[-62.068965517241395,72],[0,0]],"backgroundColor":"#e8f0fe","fillStyle":"solid","strokeColor":"#acc9ff","strokeWidth":1},
+{"type":"text","id":"packages-t","x":403,"y":216,"text":"packages · 9\n공통 · 디자인 시스템 facade","fontSize":18,"strokeColor":"#1b64da","textAlign":"center"},
+{"type":"arrow","id":"dep","x":62,"y":48,"width":0,"height":224,"roughness":0,"roundness":null,"points":[[0,0],[0,224]],"strokeColor":"#6b7684","strokeWidth":2,"endArrowhead":"arrow"},
+{"type":"text","id":"dep-t","x":8,"y":142,"text":"의존\n방향","fontSize":15,"strokeColor":"#6b7684"},
+{"type":"text","id":"share","x":599,"y":58,"text":"같은 feature를\n여러 앱이 공유","fontSize":15,"strokeColor":"#1b64da"},
+{"type":"rectangle","id":"server","x":103,"y":304,"width":600,"height":52,"roughness":0,"roundness":{"type":3},"backgroundColor":"#f2f4f6","fillStyle":"solid","strokeColor":"#d1d6db","strokeWidth":1,"label":{"text":"서버 하나 · 리소스별 endpoint","fontSize":18,"strokeColor":"#333d4b"}},
+{"type":"arrow","id":"call","x":609,"y":160,"width":195,"height":170,"roughness":0,"roundness":null,"points":[[0,0],[195,0],[195,170],[100,170]],"strokeColor":"#1b64da","strokeWidth":2,"endArrowhead":"arrow","strokeStyle":"dashed"},
+{"type":"text","id":"call-t","x":643,"y":134,"text":"endpoint 호출","fontSize":15,"strokeColor":"#1b64da"}
+]

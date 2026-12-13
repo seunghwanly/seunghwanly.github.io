@@ -114,7 +114,11 @@ export type CareerCopy = {
 export type Metric = {
   value: string;
   label: string;
-  /** 숫자의 출처와 조건. 지식그래프 결과 노트의 등급(git·datadog·당시 측정)만 씁니다. */
+  /**
+   * 숫자의 출처와 조건. " · "로 나눠 적고, 도메인만 적은 조각(`chuulens.kr`)은 링크가 됩니다.
+   * 출처는 지식그래프 결과 노트의 등급만 쓰되, git 등급은 화면에 `GitHub`로 적습니다.
+   * 진술 등급은 쓰지 않습니다. 예외는 인앱결제 매출 비중 14% 하나입니다 (본인 결정 2026-12-13).
+   */
   basis: string;
 };
 
@@ -140,8 +144,11 @@ export type Project = {
   work: string[];
   results: Metric[];
   note?: string;
-  /** "판단" 아래에 붙는 그림. 원본은 `diagrams/<id>.excalidraw`, 화면용은 `public/diagrams/<id>.svg`. */
-  diagram?: { alt: string; caption: string };
+  /**
+   * "판단" 아래에 차례로 붙는 그림. `id`가 파일 이름입니다.
+   * 원본은 `diagrams/<id>.excalidraw`, 화면용은 `public/diagrams/<id>.svg`.
+   */
+  diagrams?: { id: string; alt: string; caption: string }[];
 };
 
 export type ProjectsCopy = {

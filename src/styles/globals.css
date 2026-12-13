@@ -293,6 +293,9 @@ body {
 .cs-metrics b { display: block; font-size: 20px; line-height: 28px; font-weight: 800; color: var(--heading); font-variant-numeric: tabular-nums; }
 .cs-metrics .label { display: block; font-size: 13px; line-height: 18px; color: var(--text); }
 .cs-metrics .basis { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--muted); }
+/* Domains in a source line are links (Basis.astro). */
+.basis a { color: inherit; text-decoration: underline; text-decoration-color: var(--stroke-control); text-underline-offset: 2px; }
+.basis a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 /* ------------------------------------------------------------------ *
  * Fixed chrome: section dots (≥960) and theme toggle

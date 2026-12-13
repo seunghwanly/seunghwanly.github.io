@@ -3,6 +3,7 @@
  * One hidden detail drawer per project, opened by the cards in Projects.astro.
  * Rendered at the end of <body> so no section transform traps the fixed panel.
  */
+import Basis from "@/components/Basis.astro";
 import ChipGroup from "@/components/og/ChipGroup.astro";
 import Drawer from "@/components/og/Drawer.astro";
 import { projects } from "@/lib/content";
@@ -35,14 +36,14 @@ import { projects } from "@/lib/content";
             <ul class="dot-list">
               {p.decision.map((line) => <li>{line}</li>)}
             </ul>
-            {p.diagram ? (
+            {(p.diagrams ?? []).map((d) => (
               <figure class="dw-figure">
-                <a class="dw-figure-scroll" href={`/diagrams/${p.id}.svg`} rel="noopener" target="_blank">
-                  <img alt={p.diagram.alt} decoding="async" loading="lazy" src={`/diagrams/${p.id}.svg`} />
+                <a class="dw-figure-scroll" href={`/diagrams/${d.id}.svg`} rel="noopener" target="_blank">
+                  <img alt={d.alt} decoding="async" loading="lazy" src={`/diagrams/${d.id}.svg`} />
                 </a>
-                <figcaption>{p.diagram.caption}</figcaption>
+                <figcaption>{d.caption}</figcaption>
               </figure>
-            ) : null}
+            ))}
           </div>
           <div class="dw-block">
             <h3>{projects.headings.work}</h3>
@@ -59,7 +60,7 @@ import { projects } from "@/lib/content";
                 <li>
                   <b>{r.value}</b>
                   <span class="label">{r.label}</span>
-                  <span class="basis">{r.basis}</span>
+                  <Basis text={r.basis} />
                 </li>
               ))}
             </ul>

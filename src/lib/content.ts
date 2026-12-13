@@ -88,7 +88,7 @@ export const career: CareerCopy = {
             {
               tag: "아키텍처",
               period: "2026.03 – 현재",
-              title: "웹 모노레포 설계",
+              title: "FE 모노레포 설계",
               problem: [
                 "웹 프로젝트 Vue2, Flutter Web, RN Web 분산된 상황",
                 "디자인 시스템은 수정마다 npm 배포 필요",
@@ -101,17 +101,17 @@ export const career: CareerCopy = {
                 {
                   value: "Vue2 → Next.js",
                   label: "츄렌즈, 젬아워 마이그레이션",
-                  basis: "git · chuulens.kr · gemhour.kr",
+                  basis: "GitHub · chuulens.kr · gemhour.co.kr",
                 },
                 {
                   value: "5개 / 29개 / 9개",
                   label: "apps / features / packages",
-                  basis: "git · 2026-12-08",
+                  basis: "GitHub · 2026-12-08",
                 },
                 {
                   value: "4.5분 → 2.9분",
                   label: "PR 검증 CI 중앙값",
-                  basis: "git · 91회 → 100회",
+                  basis: "GitHub · 91회 → 100회",
                 },
               ],
             },
@@ -142,7 +142,7 @@ export const career: CareerCopy = {
                 {
                   value: "14개",
                   label: "CI 검사",
-                  basis: "git · 2026-12-08 기준",
+                  basis: "GitHub · 2026-12-08 기준",
                 },
               ],
             },
@@ -182,13 +182,14 @@ export const career: CareerCopy = {
               ],
               work: [
                 "예약 상태를 steps · current · terminated 세 값으로 정의해 백엔드에 반영하고, 웹앱 하나로 만들어 앱에서는 웹뷰로 제공",
+                "어드민에서 유저의 예약상세화면을 볼 수 있도록 임베드 제공",
               ],
               metrics: [
-                { value: "5곳 → 1개", label: "예약상세화면", basis: "git" },
+                { value: "5곳 → 1개", label: "예약상세화면", basis: "GitHub" },
                 {
                   value: "−3,493줄",
                   label: "기존 예약상세화면 제거",
-                  basis: "git",
+                  basis: "GitHub",
                 },
               ],
             },
@@ -253,7 +254,7 @@ export const career: CareerCopy = {
                 {
                   value: "48건(운영)/614건(개발)",
                   label: "Tag 생성 배포",
-                  basis: "git · 2026-10-23 ~",
+                  basis: "GitHub · 2026-10-23 ~",
                 },
               ],
             },
@@ -273,7 +274,7 @@ export const career: CareerCopy = {
                 {
                   value: "23건",
                   label: "머지된 에이전트 수정 PR",
-                  basis: "git · 2026.06~10",
+                  basis: "GitHub · 2026.06~10",
                 },
               ],
             },
@@ -330,7 +331,7 @@ export const career: CareerCopy = {
                 "Flutter와 GetX로 3계층 구조 설계",
               ],
               metrics: [
-                { value: "2022.08", label: "첫 앱 출시", basis: "git" },
+                { value: "2022.08", label: "첫 앱 출시", basis: "GitHub" },
               ],
             },
             {
@@ -343,6 +344,13 @@ export const career: CareerCopy = {
               ],
               work: [
                 "업데이트를 기다리지 않고 in_app_purchase를 fork해 BillingClient 5.1.0 대응, 결제 정상화",
+              ],
+              metrics: [
+                {
+                  value: "14%",
+                  label: "인앱결제 매출 비중",
+                  basis: "재직 당시 수치 · 본인 기록",
+                },
               ],
             },
             {
@@ -435,85 +443,97 @@ export const projects: ProjectsCopy = {
     {
       id: "monorepo",
       illustration: "layers",
-      roleTag: "구조를 정하고 운영해요",
+      roleTag: "지속가능한 구조를 고민하고 설계해요",
       title: "모노레포 설계 및 운영",
       period: "2026.03 – 현재",
       org: "ppbstudios",
       summary:
-        "Vue2, Flutter Web, RN Web으로 흩어져 있던 웹을 서버 리소스 기준으로 나눠 한 저장소로 모았어요.",
+        "Vue2, Flutter Web, RN Web으로 흩어져 있던 웹을 서버 리소스 기준으로 나눠 한 repository로 모았어요.",
       headline: {
         value: "4.5분 → 2.9분",
         label: "PR 검증 CI 소요 시간(중앙값)",
-        basis: "git · CI workflow 성공 실행, 전 91회 / 후 100회",
+        basis: "GitHub · CI workflow 성공 실행, 전 91회 / 후 100회",
       },
       stack: [
         "TypeScript",
         "React",
         "Next.js",
+        "Vite",
         "React Native Web",
         "Zustand",
         "TanStack Query",
         "GitHub Actions",
       ],
       myRole: [
-        "저장소 구조와 규칙 설계",
-        "디자인 시스템 이전과 CI 개선도 직접 진행",
+        "Repository 구조 설계 및 컨벤션 정립",
+        "디자인 시스템 내부 이전과 CI 개선",
       ],
       problem: [
-        "웹 서비스가 Vue2, Flutter Web, React Native Web으로 분산",
-        "디자인 시스템은 다른 저장소에서 npm으로 받아 쓰는 구조라, 컴포넌트 하나를 고쳐도 그 저장소 배포와 버전 업을 거쳐야 앱에 반영",
+        "웹 서비스 Vue2, Flutter Web, React Native Web로 분산",
+        "디저인시스템(WDS)은 다른 Repository 관리하고 있어 npm 배포·버전 업을 해야 앱에 반영",
       ],
       decision: [
-        "서비스는 여럿이어도 서버는 하나",
-        "그래서 클라이언트도 서버 기준으로 분리: apps는 배포 단위, features는 서버 리소스 단위, packages는 공통 코드",
-        "앱은 화면과 배포만 맡도록 얇게 유지",
-        "디자인 시스템은 import 경로를 그대로 두고 내부 구현만 이전",
+        "하나의 서버를 바라보는 여러 서비스 → 비즈니스 로직 가능",
+        "서버 기준으로 클라이언트 리소스 분리",
+        "apps는 Next.js/Vite로 서비스 별 빌드 및 배포",
+        "디자인 시스템 import 경로 유지한 채 packages로 이전 → 코드 수정 최소화",
       ],
       work: [
-        "하나의 repository로 통합, 서버 리소스 기준으로 apps·features·packages 분리",
-        "디자인 시스템을 토큰부터 컴포넌트까지 순서대로 이전. import 경로를 유지해 앱 코드 수정 없음",
-        "CI는 바뀐 패키지와 그 패키지를 쓰는 패키지만 검사. job 하나로 직렬 실행하던 검증을 최대 9개로 나눠 병렬 실행",
-        "폴더별 AGENTS.md에 규칙 정리, lint와 테스트로 확인",
+        "하나의 repository로 통합",
+        "apps: 배포 단위, features: 서버 리소스 단위, packages: 공통 코드",
+        "디자인 시스템 import 경로를 유지해 apps 코드 수정 없이 이전 완료",
+        "CI는 수정된 패키지와 영향받는 패키지만 검사",
+        "CI job 하나로 직렬 실행하던 검증을 최대 9개로 나눠 병렬 실행",
+        "디렉토리별 AGENTS.md에 규칙 정리, lint와 테스트로 확인",
         "안 쓰는 feature 9개 제거(138파일, −6,677줄)",
       ],
       results: [
         {
           value: "Vue2 → Next.js",
-          label: "츄렌즈, 젬아워 마이그레이션",
-          basis: "git · chuulens.kr · gemhour.kr",
+          label: "츄렌즈, 젬아워 마이그레이션 완료",
+          basis: "GitHub · chuulens.kr · gemhour.co.kr",
         },
         {
           value: "5개 / 29개 / 9개",
           label: "apps / features / packages",
-          basis: "git · 2026-12-08",
+          basis: "GitHub · 2026-12-08",
         },
         {
           value: "4.5분 → 2.9분",
           label: "PR 검증 CI 중앙값",
-          basis: "git · 10/26~11/05 91회 → 11/07~11/17 100회",
+          basis: "GitHub · 10/26~11/05 91회 → 11/07~11/17 100회",
         },
         {
           value: "9.1분 → 3.4분",
           label: "PR 검증 CI 상위 25% 구간",
-          basis: "git · 같은 기간",
+          basis: "GitHub · 같은 기간",
         },
       ],
-      note: "윙크, 하파크리스틴, 츄렌즈, 젬아워가 장바구니, 주문서, 예약내역 같은 공통 서비스와 features를 공유. CI는 수정된 범위만 검사하고, 배포도 수정된 범위만 진행.",
-      diagram: {
-        alt: "이전: Vue2, Flutter Web, RN Web 웹앱이 따로 있고, 디자인 시스템 저장소는 npm 배포와 버전 업을 거쳐 반영. 현재: 한 저장소 안에서 apps 5개가 features 29개를, features가 packages 9개를 사용하고, features는 하나의 서버 endpoint를 호출.",
-        caption:
-          "서비스는 여럿이지만 서버는 하나라서, 클라이언트도 서버 리소스 단위(features)로 분리.",
-      },
+      note: "윙크·하파크리스틴·츄렌즈·젬아워가 장바구니·주문서·예약내역 같은 공통 서비스와 features를 공유. CI는 수정된 범위만 검사하고, 배포도 수정된 범위만 진행.",
+      diagrams: [
+        {
+          id: "monorepo-migration",
+          alt: "이전: Vue2 웹 repository에 츄렌즈·젬아워·하파크리스틴, Flutter 앱 repository에 iOS·Android·Web 앱, 통합멤버십은 Flutter Web에서 RN Web, 디자인 시스템은 별도 repository. 지금: monorepo 하나에 chuu-web·gem-web·winc-web(Next.js), inner-order-web·member-web(Vite), packages. 츄렌즈·젬아워·통합멤버십·디자인 시스템은 스택을 바꿔 이전. 하파크리스틴과 Flutter 앱은 그대로 두고 inner-order-web·winc-web 화면을 webview·iframe·embed로 불러옴.",
+          caption:
+            "서비스마다 다른 repository와 스택에 있던 웹을 한 repository로 이전.",
+        },
+        {
+          id: "monorepo-deps",
+          alt: "monorepo 안의 의존 구조를 피라미드로 표현. 위에서부터 apps 5개(배포 단위), features 29개(서버 리소스 단위), packages 9개(공통, 디자인 시스템 facade). 의존은 위에서 아래로만 향하고 반대 방향은 CI가 차단. 같은 feature를 여러 앱이 공유하고, features가 서버 하나의 리소스별 endpoint를 호출.",
+          caption:
+            "서비스는 여럿이지만 서버는 하나라서, 클라이언트도 서버 리소스 단위(features)로 분리.",
+        },
+      ],
     },
     {
       id: "membership",
       illustration: "smartphone",
-      roleTag: "여러 브랜드에 걸친 기능을 내보내요",
+      roleTag: "신뢰할 수 있는 데이터 기반을 만들고 유저 플로우를 개선해요",
       title: "통합멤버십(계정) 로그인 및 매장연동 플로우 개선",
       period: "2026.09 – 현재",
       org: "ppbstudios",
       summary:
-        "점유인증에 머물던 가입을 본인인증 기반 통합멤버십으로 바꾸고, 전 브랜드에 적용했어요.",
+        "점유인증에서 본인인증 기반 회원가입·로그인으로 전환하고, 여러 브랜드·소셜 계정을 하나의 유저로 통합해요",
       headline: {
         value: "9.2만 명",
         label: "출시 후 본인인증 통합 회원",
@@ -522,6 +542,7 @@ export const projects: ProjectsCopy = {
       stack: [
         "React",
         "TypeScript",
+        "Vite",
         "KCP PASS",
         "Datadog RUM",
         "Session Replay",
@@ -568,14 +589,17 @@ export const projects: ProjectsCopy = {
         {
           value: "−13,056줄",
           label: "예전 매장연동 경로 제거",
-          basis: "git · 2026-11-12",
+          basis: "GitHub · 2026-11-12",
         },
       ],
-      diagram: {
-        alt: "4개 브랜드의 로그인·가입 진입에서 유저 유형을 판정해 신규 유저와 기존 유저로 분기. 회원 웹앱 통합 가입 플로우는 통합 동의, 본인확인 안내, KCP PASS 본인인증, 완료(통합멤버십) 순서. 하위 버전 앱은 차단 정책으로 막고, 출시 후 2026-12-08까지 본인인증 통합 회원 92,200명.",
-        caption:
-          "유저 유형별로 플로우를 나누고, 본인인증을 가입의 필수 단계로 지정.",
-      },
+      diagrams: [
+        {
+          id: "membership",
+          alt: "4개 브랜드의 로그인·가입 진입에서 유저 유형을 판정해 신규 유저와 기존 유저로 분기. 회원 웹앱 통합 가입 플로우는 통합 동의, 본인확인 안내, KCP PASS 본인인증, 완료(통합멤버십) 순서. 하위 버전 앱은 차단 정책으로 막고, 출시 후 2026-12-08까지 본인인증 통합 회원 92,200명.",
+          caption:
+            "유저 유형별로 플로우를 나누고, 본인인증을 가입의 필수 단계로 지정.",
+        },
+      ],
     },
     {
       id: "agent-harness",
@@ -638,25 +662,28 @@ export const projects: ProjectsCopy = {
         {
           value: "0.6%",
           label: "AI 공동 작성 커밋 중 revert",
-          basis: "git · 11 / 1,831, 2026-04~12",
+          basis: "GitHub · 11 / 1,831, 2026-04~12",
         },
         {
           value: "14개",
           label: "CI 검사",
-          basis: "git · 2026-12-08 기준",
+          basis: "GitHub · 2026-12-08 기준",
         },
         {
           value: "24개",
           label: "AGENTS.md (루트 1 · 영역 3 · workspace 20)",
-          basis: "git · 2026-12-08",
+          basis: "GitHub · 2026-12-08",
         },
       ],
-      note: "AI 공동 작성은 AI가 참여했다는 표시일 뿐, 단독 작성의 의미는 아님. 저장소가 2026-03에 만들어져 하네스 이전 기준이 없어, PR 증가는 도입 첫 3개월과 최근 3개월 비교. 같은 기간 PR 작성자가 1명에서 7명으로 늘어난 영향도 포함이라 'AGENTS.md 덕분'이라는 인과는 주장하지 않음. 에이전트가 고친 코드를 검증하는 방법은 아직 탐색 중.",
-      diagram: {
-        alt: "이슈를 받은 에이전트가 CLAUDE.md 진입점과 AGENTS.md 24개를 읽고 PR 생성. CI harness gates가 계층 경계를 넘는 의존과 없어진 경로를 가리키는 문서를 검사해, 위반이면 차단 후 에이전트가 재수정, 통과하면 n8n이 관련자를 태그하고 사람이 리뷰 후 머지.",
-        caption:
-          "규칙은 에이전트가 읽는 파일에, 그 파일과 코드의 일치 여부는 CI가 검사.",
-      },
+      note: "AI 공동 작성은 AI가 참여했다는 표시일 뿐, 단독 작성의 의미는 아님. repository가 2026-03에 만들어져 하네스 이전 기준이 없어, PR 증가는 도입 첫 3개월과 최근 3개월 비교. 같은 기간 PR 작성자가 1명에서 7명으로 늘어난 영향도 포함이라 'AGENTS.md 덕분'이라는 인과는 주장하지 않음. 에이전트가 고친 코드를 검증하는 방법은 아직 탐색 중.",
+      diagrams: [
+        {
+          id: "agent-harness",
+          alt: "이슈를 받은 에이전트가 CLAUDE.md 진입점과 AGENTS.md 24개를 읽고 PR 생성. CI harness gates가 계층 경계를 넘는 의존과 없어진 경로를 가리키는 문서를 검사해, 위반이면 차단 후 에이전트가 재수정, 통과하면 n8n이 관련자를 태그하고 사람이 리뷰 후 머지.",
+          caption:
+            "규칙은 에이전트가 읽는 파일에, 그 파일과 코드의 일치 여부는 CI가 검사.",
+        },
+      ],
     },
   ],
 };

@@ -1,0 +1,16 @@
+---
+/**
+ * A metric's source line ("GitHub · chuulens.kr · 2026-12-08").
+ * Parts are joined by " · "; a part that is a bare domain becomes a link.
+ */
+interface Props {
+  text: string;
+}
+
+const SEPARATOR = " · ";
+// The last label must be letters, so "2022.08" stays text.
+const DOMAIN = /^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
+const parts = Astro.props.text.split(SEPARATOR);
+---
+
+<span class="basis">{parts.map((part, i) => (<Fragment>{i > 0 ? SEPARATOR : ""}{DOMAIN.test(part) ? <a href={`https://${part}`} rel="noopener" target="_blank">{part}</a> : part}</Fragment>))}</span>
